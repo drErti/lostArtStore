@@ -12,3 +12,7 @@ logs
 
 # Claude Code local settings
 .claude/
+
+.vercel
+.env*
+!.env.example
