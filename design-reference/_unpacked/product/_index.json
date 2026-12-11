@@ -1,0 +1,92 @@
+[
+  {
+    "id": "8bc5a879-120d-4e39-94f4-b59d3cbc50ef",
+    "mime": "image/svg+xml",
+    "size": 12152,
+    "order": -1,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  },
+  {
+    "id": "28303077-a4f7-4f9e-8523-9f301575143d",
+    "mime": "text/javascript",
+    "size": 84961,
+    "order": -1,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  },
+  {
+    "id": "db663706-7e01-450d-b168-a751ed9dff45",
+    "mime": "text/javascript",
+    "size": 10751,
+    "order": -1,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  },
+  {
+    "id": "fd4dd5d9-c521-46c9-b9df-957fcc26fc1a",
+    "mime": "text/javascript",
+    "size": 131835,
+    "order": -1,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  },
+  {
+    "id": "dec425dc-effc-4f17-ab7a-b82997695a40",
+    "mime": "font/woff2",
+    "size": 36524,
+    "order": -1,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  },
+  {
+    "id": "d5a64f32-fe95-4f45-98c3-a4c7be8c1985",
+    "mime": "font/woff2",
+    "size": 69492,
+    "order": -1,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  },
+  {
+    "id": "f6270bb5-d12e-488a-a833-5af2125e5925",
+    "mime": "font/woff2",
+    "size": 16520,
+    "order": -1,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  },
+  {
+    "id": "40acc95e-890f-44bd-9c76-cf500d67ba44",
+    "mime": "font/woff2",
+    "size": 16724,
+    "order": -1,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  },
+  {
+    "id": "f3093de8-f292-4763-814d-974a02d0893a",
+    "mime": "image/png",
+    "size": 49803,
+    "order": -1,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  }
+]

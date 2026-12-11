@@ -1,0 +1,627 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Base — values copied from design-reference/*.html
+--------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --pink: #e0468a;
+    --pink-rgb: 224 70 138;
+    --night: #0d0c0a;
+    --cream: #f2ede3;
+    color-scheme: dark;
+  }
+  html {
+    background: #0d0c0a;
+    -webkit-text-size-adjust: 100%;
+    /* the mockups never set line-height: keep the browser default, not preflight's 1.5 */
+    line-height: normal;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    margin: 0;
+    background: #0d0c0a;
+    color: #f2ede3;
+    font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  a {
+    color: #f2ede3;
+  }
+  a:hover {
+    color: var(--pink);
+  }
+  ::selection {
+    background: var(--pink);
+    color: #0d0c0a;
+  }
+  button {
+    font-family: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Components
+--------------------------------------------------------------------------- */
+@layer components {
+  .display {
+    font-family: 'Big Shoulders', 'Arial Narrow', Impact, sans-serif;
+    text-transform: uppercase;
+  }
+  .outline-word {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #f2ede3;
+  }
+  @media (min-width: 641px) {
+    .outline-word {
+      -webkit-text-stroke-width: 2px;
+    }
+  }
+  .eyebrow {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+  }
+  @media (min-width: 641px) {
+    .eyebrow {
+      font-size: 13px;
+    }
+  }
+
+  .btn-pink {
+    background: var(--pink);
+    color: #0d0c0a;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .btn-pink:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgb(var(--pink-rgb) / 0.35);
+    color: #0d0c0a;
+  }
+  .btn-ghost:hover {
+    background: #f2ede3;
+    color: #0d0c0a;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid rgba(242, 237, 227, 0.2);
+    border-radius: 50%;
+    color: #f2ede3;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .icon-btn:hover {
+    color: var(--pink);
+  }
+
+  /* Grain overlay (toggleable) */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url('/grain.png');
+    background-size: 160px;
+    opacity: 0.55;
+    mix-blend-mode: overlay;
+    z-index: 60;
+  }
+
+  /* ---- Vinyl & discs (copied from the mockup) ---- */
+  .vinyl {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, transparent 0 33%, #090908 33% 34.5%, transparent 34.5% 96%, #050505 96% 100%),
+      repeating-radial-gradient(circle, #161514 0 2px, #0b0b0a 2px 3px, #1d1c1a 3px 4px);
+    box-shadow:
+      0 0 0 1px #000,
+      0 60px 140px rgba(0, 0, 0, 0.8);
+  }
+  .sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: conic-gradient(
+      from 200deg,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.14) 22deg,
+      transparent 52deg,
+      transparent 180deg,
+      rgba(255, 255, 255, 0.09) 204deg,
+      transparent 236deg
+    );
+  }
+  .tick-dot {
+    position: relative;
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--pink) 0 18%, #0d0c0a 19%);
+    flex: none;
+  }
+  .tick-dot::after {
+    /* a sliver of light so the spin reads */
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 40deg, rgba(255, 255, 255, 0.22) 60deg, transparent 80deg);
+  }
+  @media (min-width: 641px) {
+    .tick-dot {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .disc {
+    border-radius: 50%;
+  }
+  .disc.lp {
+    background:
+      radial-gradient(circle, #0d0c0a 0 3%, var(--lbl, #2b5630) 3% 31%, #090908 31% 33%, transparent 33%),
+      repeating-radial-gradient(circle, #171615 0 2px, #0b0b0a 2px 3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+  }
+  .disc.cd {
+    background:
+      radial-gradient(
+        circle,
+        #0d0c0a 0 7%,
+        rgba(235, 235, 240, 0.9) 7% 8.5%,
+        rgba(255, 255, 255, 0.15) 8.5% 17%,
+        rgba(180, 180, 190, 0.8) 17% 18%,
+        transparent 18%
+      ),
+      conic-gradient(from 30deg, #cfd0d6, #b9ecf7, #e7d2fb, #fbd8e9, #d4d5db, #c6f3df, #f7efc0, #cfd0d6);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+  }
+  @media (min-width: 641px) {
+    .disc.lp,
+    .disc.cd {
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+  }
+
+  /* Product page big record: green label with a pink ring */
+  .big-disc {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 70%;
+    aspect-ratio: 1;
+    margin-top: -35%;
+  }
+  .grooves {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle,
+        #0d0c0a 0 2.2%,
+        var(--lbl, #2b5630) 2.2% 30%,
+        var(--pink) 30% 31%,
+        var(--lbl, #2b5630) 31% 32.5%,
+        #090908 32.5% 34%,
+        transparent 34% 96%,
+        #050505 96%
+      ),
+      repeating-radial-gradient(circle, #161514 0 2px, #0b0b0a 2px 3px, #1d1c1a 3px 4px);
+    box-shadow:
+      0 0 0 1px #000,
+      0 40px 100px rgba(0, 0, 0, 0.8);
+  }
+
+  /* ---- Crate card ---- */
+  .crate .disc-slot {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .crate .disc-slot > .disc {
+    position: absolute;
+    inset: 0;
+  }
+  .crate.sold .sleeve-img,
+  .sleeve-sold .sleeve-img {
+    filter: grayscale(0.85) brightness(0.75);
+  }
+
+  /* ---- Rows / links ---- */
+  .row-link {
+    transition:
+      color 0.25s,
+      padding 0.35s;
+  }
+  .row-arrow {
+    transition: transform 0.3s;
+  }
+
+  /* Hide scrollbars on horizontal chip rows */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion — every piece is a record, a sleeve, a tape or a tonearm.
+--------------------------------------------------------------------------- */
+@keyframes las-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes las-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes cd-shift {
+  0% {
+    filter: hue-rotate(0deg) saturate(1);
+  }
+  50% {
+    filter: hue-rotate(45deg) saturate(1.25);
+  }
+  100% {
+    filter: hue-rotate(-30deg) saturate(1.1);
+  }
+}
+@keyframes disc-peek {
+  0% {
+    transform: translateY(-50%) translateX(0) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-50%) translateX(12%) rotate(150deg);
+  }
+  70% {
+    transform: translateY(-50%) translateX(12%) rotate(230deg);
+  }
+  100% {
+    transform: translateY(-50%) translateX(0) rotate(360deg);
+  }
+}
+@keyframes reel-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.spin-on .spinner {
+  animation: las-spin 7s linear infinite;
+}
+.spin-on .spinner-slow {
+  animation: las-spin 18s linear infinite;
+}
+.spin-on .spinner-14 {
+  animation: las-spin 14s linear infinite;
+}
+.spin-on .spinner-fast {
+  animation: las-spin 1.8s linear infinite;
+}
+
+.disc-spin {
+  animation: las-spin 1.8s linear infinite;
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .crate:hover .disc-slot {
+    transform: translateY(-50%) translateX(12%) rotate(120deg);
+  }
+  .spin-on .crate:hover .disc-spin {
+    animation-play-state: running;
+  }
+  .crate:hover .disc.cd {
+    animation:
+      las-spin 1.8s linear infinite,
+      cd-shift 2.6s ease-in-out infinite alternate;
+  }
+  html:not(.spin-on) .crate:hover .disc.cd {
+    animation: cd-shift 2.6s ease-in-out infinite alternate;
+  }
+  .row-link:hover {
+    color: var(--pink);
+    padding-left: 18px;
+  }
+  .row-link:hover .row-arrow {
+    transform: translateX(6px);
+  }
+}
+.crate.peek .disc-slot {
+  animation: disc-peek 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 1;
+}
+/* Tapes slide out of their case, they don’t spin */
+/* 404: a scratched record that keeps skipping back, the arm jumping with it */
+@keyframes skip-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  44% {
+    transform: rotate(158deg);
+  }
+  46% {
+    transform: rotate(134deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes arm-skip {
+  0%,
+  43%,
+  52%,
+  100% {
+    transform: translate(0, 0);
+  }
+  45% {
+    transform: translate(-1.2%, -1.8%);
+  }
+  48% {
+    transform: translate(0.4%, 0.5%);
+  }
+}
+@keyframes glitch {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+  20% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translate(-3px, 1px);
+  }
+  40% {
+    clip-path: inset(55% 0 12% 0);
+    transform: translate(3px, -1px);
+  }
+  60% {
+    clip-path: inset(30% 0 40% 0);
+    transform: translate(-2px, 0);
+  }
+}
+.spin-on .skip-spin {
+  animation: skip-spin 2.6s linear infinite;
+}
+.spin-on .arm-skip {
+  animation: arm-skip 2.6s ease-out infinite;
+}
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glitch::before {
+  color: var(--pink);
+  animation: glitch 0.45s steps(2) infinite;
+  mix-blend-mode: screen;
+}
+.glitch::after {
+  color: #3bb34e;
+  animation: glitch 0.6s steps(2) infinite reverse;
+  mix-blend-mode: screen;
+}
+
+@keyframes tape-peek {
+  0%,
+  100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  50% {
+    transform: translateY(-50%) translateX(16%) rotate(3deg);
+  }
+}
+.crate .cassette-slot {
+  top: 50%;
+  width: 82%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .crate:hover .cassette-slot {
+    transform: translateY(-50%) translateX(16%) rotate(3deg);
+  }
+}
+.crate.peek .cassette-slot {
+  animation: tape-peek 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 1;
+}
+.spin-on .reel {
+  animation: reel-spin 2.4s linear infinite;
+}
+
+/* Format row media: slides in from the right edge */
+.row-media {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  opacity: 0;
+  transform: translate(140%, -50%) rotate(25deg);
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s;
+  pointer-events: none;
+}
+.row-media .media-spin {
+  animation: las-spin 1.8s linear infinite;
+  animation-play-state: paused;
+}
+@media (hover: hover) and (pointer: fine) {
+  .row-link:hover .row-media {
+    opacity: 1;
+    transform: translate(0, -50%) rotate(0deg);
+  }
+  .spin-on .row-link:hover .row-media .media-spin {
+    animation-play-state: running;
+  }
+}
+
+/* Shop header: the crate's media, always out and spinning slowly */
+.shop-media .row-media {
+  position: relative;
+  top: auto;
+  right: auto;
+  opacity: 1;
+  transform: none;
+}
+.spin-on .shop-media .row-media .media-spin {
+  animation-duration: 7s;
+  animation-play-state: running;
+}
+
+/* Footer outline title fills cream from left to right */
+.fill-title {
+  position: relative;
+}
+.fill-title .fill {
+  position: absolute;
+  inset: 0;
+  color: #f2ede3;
+  -webkit-text-stroke: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+.fill-title:hover .fill {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Custom cursor hides the native one on desktop */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role='button'],
+html.has-cursor label {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select {
+  cursor: auto;
+}
+
+/* Reduced motion: every rotation and loop stops; hover states become instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .spin-on .spinner,
+  .spin-on .spinner-slow,
+  .spin-on .spinner-14,
+  .spin-on .spinner-fast,
+  .spin-on .skip-spin,
+  .spin-on .arm-skip,
+  .glitch::before,
+  .glitch::after,
+  .disc-spin,
+  .reel {
+    animation: none !important;
+  }
+}
+
+/* Form fields (checkout, notify) */
+@layer components {
+  .input {
+    width: 100%;
+    height: 52px;
+    padding: 0 20px;
+    border: 1px solid rgba(242, 237, 227, 0.25);
+    border-radius: 26px;
+    background: transparent;
+    color: #f2ede3;
+    font:
+      14px/1.4 'Space Mono',
+      ui-monospace,
+      monospace;
+    transition: border-color 0.2s;
+  }
+  textarea.input {
+    height: auto;
+    min-height: 110px;
+    padding: 14px 20px;
+    border-radius: 22px;
+    resize: vertical;
+  }
+  select.input {
+    appearance: none;
+    padding-right: 44px;
+    background-image:
+      linear-gradient(45deg, transparent 50%, #a39c8e 50%), linear-gradient(135deg, #a39c8e 50%, transparent 50%);
+    background-position:
+      calc(100% - 24px) 50%,
+      calc(100% - 18px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+  select.input option {
+    background: #0d0c0a;
+  }
+  .input::placeholder {
+    color: #8f887b;
+  }
+  .input:hover {
+    border-color: rgba(242, 237, 227, 0.45);
+  }
+  .input:focus {
+    border-color: var(--pink);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--pink);
+  }
+}

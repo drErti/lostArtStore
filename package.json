@@ -1,0 +1,53 @@
+{
+  "name": "lost-art-store",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "prebuild": "tsx scripts/process-images.ts --quiet && tsx scripts/sitemap.ts",
+    "preview": "vite preview",
+    "covers": "tsx scripts/fetch-covers.ts && tsx scripts/process-images.ts",
+    "images": "tsx scripts/process-images.ts",
+    "design": "node scripts/serve-design.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "icons": "tsx scripts/make-icons.ts",
+    "sitemap": "tsx scripts/sitemap.ts"
+  },
+  "dependencies": {
+    "@fontsource/big-shoulders": "^5.3.1",
+    "@fontsource/mansalva": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "framer-motion": "^15.0.2",
+    "gsap": "^3.15.1",
+    "i18next": "^27.2.11",
+    "lenis": "^1.3.30",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^18.0.3",
+    "react-router-dom": "^6.30.6",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "postcss": "^8.5.34",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2"
+  }
+}

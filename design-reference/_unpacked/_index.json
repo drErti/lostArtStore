@@ -1,0 +1,32 @@
+[
+  {
+    "id": "98506367-93e8-4461-b5a7-28fc9f566707",
+    "mime": "text/html",
+    "size": 424593,
+    "order": 0,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  },
+  {
+    "id": "863c3586-d6c9-41e3-bd0b-497a7d7d4912",
+    "mime": "text/html",
+    "size": 408257,
+    "order": 1,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  },
+  {
+    "id": "6052e143-87b0-4a45-9210-bbfe995732e3",
+    "mime": "text/html",
+    "size": 417531,
+    "order": 2,
+    "keys": [
+      "mime",
+      "compressed"
+    ]
+  }
+]

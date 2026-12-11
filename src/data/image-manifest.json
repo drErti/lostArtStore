@@ -1,0 +1,255 @@
+{
+  "generatedAt": "2026-12-11T11:57:35.389Z",
+  "images": {
+    "bts-map-of-the-soul-7/cover": {
+      "slug": "bts-map-of-the-soul-7",
+      "view": "cover",
+      "origin": "itunes",
+      "original": "/img/bts-map-of-the-soul-7/cover-full.jpg",
+      "width": 1200,
+      "height": 1200,
+      "lowRes": false,
+      "color": "#f8f8f8",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAwb/xAAgEAACAgICAgMAAAAAAAAAAAABAgMEABEFEjFBIVFh/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABYRAQEBAAAAAAAAAAAAAAAAAABBQv/aAAwDAQACEQMRAD8At7b2FKivGrE+Sx0BhcfZmsPKJY1UIeu1O9n3ichLLHXIgQtI56roeP3EqwCvXSMeh8n7OKDp/9k=",
+      "square": {
+        "base": "/img/bts-map-of-the-soul-7/cover-sq",
+        "widths": [
+          400,
+          800,
+          1200
+        ],
+        "width": 1200,
+        "height": 1200
+      },
+      "native": null,
+      "hash": "9b8115f9fec4"
+    },
+    "daft-punk-random-access-memories/cover": {
+      "slug": "daft-punk-random-access-memories",
+      "view": "cover",
+      "origin": "cover-art-archive",
+      "original": "/img/daft-punk-random-access-memories/cover-full.jpg",
+      "width": 1200,
+      "height": 1200,
+      "lowRes": false,
+      "color": "#080808",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQFBv/EAB8QAAIBBAMBAQAAAAAAAAAAAAECAwAEBRETIUESFP/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAWEQEBAQAAAAAAAAAAAAAAAAABADH/2gAMAwEAAhEDEQA/AMviMWuSDF2440HZHpqfPAqxiSPZXZU78NOYi5gKvZ3srRwP2GHhoN+YYV/NbzcyBvouBoGi5C//2Q==",
+      "square": {
+        "base": "/img/daft-punk-random-access-memories/cover-sq",
+        "widths": [
+          400,
+          800,
+          1200
+        ],
+        "width": 1200,
+        "height": 1200
+      },
+      "native": null,
+      "hash": "8715ca5706d8"
+    },
+    "fleetwood-mac-rumours/cover": {
+      "slug": "fleetwood-mac-rumours",
+      "view": "cover",
+      "origin": "cover-art-archive",
+      "original": "/img/fleetwood-mac-rumours/cover-full.jpg",
+      "width": 1200,
+      "height": 1200,
+      "lowRes": false,
+      "color": "#f8f8e8",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAUG/8QAIhAAAQMDBAMBAAAAAAAAAAAAAQIDEQAEBQYSE0EUITFR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAESH/2gAMAwEAAhEDEQA/ANHf5NVtm2rdU8amVKgKiYp+OumrtoOtrUZEkHqpOpcZ5jhXBni2hQElPsfKVpizXZ4ltt2dwmCfzqoyF//Z",
+      "square": {
+        "base": "/img/fleetwood-mac-rumours/cover-sq",
+        "widths": [
+          400,
+          800,
+          1200
+        ],
+        "width": 1200,
+        "height": 1200
+      },
+      "native": null,
+      "hash": "366f7c234477"
+    },
+    "massive-attack-mezzanine/cover": {
+      "slug": "massive-attack-mezzanine",
+      "view": "cover",
+      "origin": "itunes",
+      "original": "/img/massive-attack-mezzanine/cover-full.jpg",
+      "width": 1200,
+      "height": 1200,
+      "lowRes": false,
+      "color": "#f8f8f8",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABQb/xAAkEAACAgECBQUAAAAAAAAAAAABAgMEBQARBhITIjEUIVFx0f/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwA6C/nKiRqLkbIACisy+NVmI4itWm57dRYaxbpiUPv3fmgjwgetGL8ohZjsrJ3KT8e/jS2Px1vF0jVlX1tJyQyqNnT6Gg//2Q==",
+      "square": {
+        "base": "/img/massive-attack-mezzanine/cover-sq",
+        "widths": [
+          400,
+          800,
+          1200
+        ],
+        "width": 1200,
+        "height": 1200
+      },
+      "native": null,
+      "hash": "941f4acdce4b"
+    },
+    "michael-jackson-thriller-cassette/cover": {
+      "slug": "michael-jackson-thriller-cassette",
+      "view": "cover",
+      "origin": "itunes",
+      "original": "/img/michael-jackson-thriller-cassette/cover-full.jpg",
+      "width": 1200,
+      "height": 1200,
+      "lowRes": false,
+      "color": "#181818",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAMG/8QAIhAAAgICAQMFAAAAAAAAAAAAAQIDBAAFEQYhMhMiQWHh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAL/xAAXEQEBAQEAAAAAAAAAAAAAAAABACEx/9oADAMBAAIRAxEAPwAVK9sNkxr166xxgcuz+IH3g91qpo67WVR2i58uOw/M0fUltIngh9YRQyH3hR3OS3u1qto5IoJVYMAoUfGT1hhf/9k=",
+      "square": {
+        "base": "/img/michael-jackson-thriller-cassette/cover-sq",
+        "widths": [
+          400,
+          800,
+          1200
+        ],
+        "width": 1200,
+        "height": 1200
+      },
+      "native": null,
+      "hash": "c8398590c8bc"
+    },
+    "nas-stillmatic/cover": {
+      "slug": "nas-stillmatic",
+      "view": "cover",
+      "origin": "cover-art-archive",
+      "original": "/img/nas-stillmatic/cover-full.jpg",
+      "width": 1200,
+      "height": 1200,
+      "lowRes": false,
+      "color": "#080808",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQME/8QAHhAAAgIDAAMBAAAAAAAAAAAAAQIDBAARIRIjMXH/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAGhEAAgIDAAAAAAAAAAAAAAAAAhIAAQMiMf/aAAwDAQACEQMRAD8ARDzRIz+tQi90OjMktqxaiWKxIYgO7PzBhYji05aTx+t0nf7lI7kV2ORHLeKroa1hkRtrFCsSW3Z//9k=",
+      "square": {
+        "base": "/img/nas-stillmatic/cover-sq",
+        "widths": [
+          400,
+          800,
+          1200
+        ],
+        "width": 1200,
+        "height": 1200
+      },
+      "native": null,
+      "hash": "b302f94c65a5"
+    },
+    "newjeans-get-up/cover": {
+      "slug": "newjeans-get-up",
+      "view": "cover",
+      "origin": "cover-art-archive",
+      "original": "/img/newjeans-get-up/cover-full.jpg",
+      "width": 1200,
+      "height": 1200,
+      "lowRes": false,
+      "color": "#080808",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgME/8QAHhAAAwACAgMBAAAAAAAAAAAAAQIDBBEAEhQhMSL/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAGxEBAQABBQAAAAAAAAAAAAAAAQIAESIxYfD/2gAMAwEAAhEDEQA/ANdqZMao1As4Kf0R73y75hcT8WBPfY7MPnA0wcjs7Fpb2EPzixjeeQzkkQJ9Lri007uMGJlDRF91n//Z",
+      "square": {
+        "base": "/img/newjeans-get-up/cover-sq",
+        "widths": [
+          400,
+          800,
+          1200
+        ],
+        "width": 1200,
+        "height": 1200
+      },
+      "native": null,
+      "hash": "4d9d5af9429e"
+    },
+    "nirvana-nevermind-cassette/cover": {
+      "slug": "nirvana-nevermind-cassette",
+      "view": "cover",
+      "origin": "cover-art-archive",
+      "original": "/img/nirvana-nevermind-cassette/cover-full.jpg",
+      "width": 1200,
+      "height": 1200,
+      "lowRes": false,
+      "color": "#0868b8",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwQF/8QAHRABAAICAgMAAAAAAAAAAAAAAQIRAAMSMQQhQf/EABQBAQAAAAAAAAAAAAAAAAAAAAX/xAAaEQEAAgMBAAAAAAAAAAAAAAABAAIREiEx/9oADAMBAAIRAxEAPwCOW1ISQtv1im2tQtW/DMzX5Dy4g994jNlK7xMor7yCtK64Ts//2Q==",
+      "square": {
+        "base": "/img/nirvana-nevermind-cassette/cover-sq",
+        "widths": [
+          400,
+          800,
+          1200
+        ],
+        "width": 1200,
+        "height": 1200
+      },
+      "native": null,
+      "hash": "262641709df9"
+    },
+    "pink-floyd-wish-you-were-here/cover": {
+      "slug": "pink-floyd-wish-you-were-here",
+      "view": "cover",
+      "origin": "itunes",
+      "original": "/img/pink-floyd-wish-you-were-here/cover-full.jpg",
+      "width": 1200,
+      "height": 1200,
+      "lowRes": false,
+      "color": "#f8f8f8",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwEG/8QAHRAAAgIDAQEBAAAAAAAAAAAAAQIDEQAEBRIhQf/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAXEQEAAwAAAAAAAAAAAAAAAAAAESFB/9oADAMBAAIRAxEAPwDZ9DZbWVWV1Uft4XK6DbryglSqVRGD3dGfeVFhUED6bNZeBz5dCORZY1T0RXk3eM0Nf//Z",
+      "square": {
+        "base": "/img/pink-floyd-wish-you-were-here/cover-sq",
+        "widths": [
+          400,
+          800,
+          1200
+        ],
+        "width": 1200,
+        "height": 1200
+      },
+      "native": null,
+      "hash": "bfe0c9febc48"
+    },
+    "sade-love-deluxe/cover": {
+      "slug": "sade-love-deluxe",
+      "view": "cover",
+      "origin": "cover-art-archive",
+      "original": "/img/sade-love-deluxe/cover-full.jpg",
+      "width": 1200,
+      "height": 1186,
+      "lowRes": true,
+      "color": "#f8f8f8",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABgf/xAAhEAACAQQCAgMAAAAAAAAAAAABAwIABAUREjEGFSEiYf/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAVEQEBAAAAAAAAAAAAAAAAAAAAAf/aAAwDAQACEQMRAD8AdtfBKpMYeMYjZNA/aub5MhkXbSX8QR8bHVKvJl3bcO2FmImRH233r8qe4e1ucjk0wWDLjMGUgOhuil//2Q==",
+      "square": {
+        "base": "/img/sade-love-deluxe/cover-sq",
+        "widths": [
+          400,
+          800
+        ],
+        "width": 800,
+        "height": 800
+      },
+      "native": null,
+      "hash": "dab1fce88bac"
+    },
+    "system-of-a-down-hypnotize/cover": {
+      "slug": "system-of-a-down-hypnotize",
+      "view": "cover",
+      "origin": "itunes",
+      "original": "/img/system-of-a-down-hypnotize/cover-full.jpg",
+      "width": 600,
+      "height": 603,
+      "lowRes": true,
+      "color": "#080808",
+      "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgQF/8QAIBAAAgICAgIDAAAAAAAAAAAAAQIDEQAEBRITISIxUf/EABUBAQEAAAAAAAAAAAAAAAAAAAEC/8QAFxEBAAMAAAAAAAAAAAAAAAAAABFBYf/aAAwDAQACEQMRAD8Aw9bltyViB4xCotj1H1gn5ba1XKpJG8bixSg+jkenOyq/jjBVxTIwtb/cGzK7Khn+YjXqoAoDDFxb/9k=",
+      "square": {
+        "base": "/img/system-of-a-down-hypnotize/cover-sq",
+        "widths": [
+          400
+        ],
+        "width": 400,
+        "height": 400
+      },
+      "native": null,
+      "hash": "bb19c3307b83"
+    }
+  }
+}
