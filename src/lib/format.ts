@@ -18,6 +18,7 @@ export const formatLabels: Record<FormatSlug, L10n> = {
   programme: { en: 'Match programme', sq: 'Program ndeshjeje' },
   turntable: { en: 'Turntable', sq: 'Gramafon' },
   'cd-player': { en: 'CD player', sq: 'CD player' },
+  radio: { en: 'Radio', sq: 'Radio' },
 };
 
 export const conditionLabels: Record<Condition, L10n> = {

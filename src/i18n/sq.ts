@@ -56,15 +56,15 @@ const sq: Dict = {
   marquee: {
     items: [
       'Sapo nga arkat',
-      'Sade - Love Deluxe · LP ende e pahapur',
-      'System of a Down - Hypnotize · LP ende e pahapur',
-      'Nas - Stillmatic · CD',
+      'Disturbed - The Sickness · LP ende e pahapur',
+      'Nirvana - Bleach · LP ende e pahapur',
+      'The Streets - A Grand Don\'t Come for Free · CD',
       'Gramafon Kenwood P-78',
     ],
     mobileItems: [
       'Sapo nga arkat',
-      'Sade - Love Deluxe · LP ende e pahapur',
-      'Nas - Stillmatic · CD',
+      'Disturbed - The Sickness · LP ende e pahapur',
+      'The Streets - A Grand Don\'t Come for Free · CD',
       'Gramafon Kenwood P-78',
     ],
   },

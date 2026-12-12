@@ -19,7 +19,7 @@ export const shop = {
     url: 'https://www.instagram.com/lostartstore/',
     dm: 'https://ig.me/m/lostartstore',
     /** Shown in “04 — Shipping & the crew”. Update by hand from Instagram. */
-    followers: 9450,
+    followers: 9528,
   },
   threads: { handle: 'lostartstore', url: 'https://www.threads.net/@lostartstore' },
   currency: 'EUR',

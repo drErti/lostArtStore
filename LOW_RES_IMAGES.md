@@ -4,5 +4,6 @@ Written by `npm run images`. An image is flagged when its short side is under 12
 
 | Product | View | Source | Size |
 |---|---|---|---|
-| sade-love-deluxe | cover | cover-art-archive | 1200×1186 |
-| system-of-a-down-hypnotize | cover | itunes | 600×603 |
+| disturbed-the-sickness | detail | owner | 1200×1196 |
+| lana-del-rey-honeymoon | front | owner | 1206×1199 |
+| the-streets-a-grand-dont-come-for-free | cover | cover-art-archive | 1200×1198 |

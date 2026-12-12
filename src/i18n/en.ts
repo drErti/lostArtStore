@@ -50,15 +50,15 @@ const en = {
   marquee: {
     items: [
       'Fresh from the crates',
-      'Sade - Love Deluxe · sealed LP',
-      'System of a Down - Hypnotize · sealed LP',
-      'Nas - Stillmatic · CD',
+      'Disturbed - The Sickness · sealed LP',
+      'Nirvana - Bleach · sealed LP',
+      'The Streets - A Grand Don\'t Come for Free · CD',
       'Kenwood P-78 turntable',
     ],
     mobileItems: [
       'Fresh from the crates',
-      'Sade - Love Deluxe · sealed LP',
-      'Nas - Stillmatic · CD',
+      'Disturbed - The Sickness · sealed LP',
+      'The Streets - A Grand Don\'t Come for Free · CD',
       'Kenwood P-78 turntable',
     ],
   },

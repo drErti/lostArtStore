@@ -78,8 +78,8 @@ export default function Styleguide() {
     path: '/styleguide',
     noindex: true,
   });
-  const inStock = useProduct('nas-stillmatic');
-  const sold = useProduct('system-of-a-down-hypnotize');
+  const inStock = useProduct('the-streets-a-grand-dont-come-for-free');
+  const sold = useProduct('mission-impossible-collection');
   const [stampKey, setStampKey] = useState(0);
   const [tapeKey, setTapeKey] = useState(0);
   const [count, setCount] = useState(7);

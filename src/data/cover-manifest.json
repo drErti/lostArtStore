@@ -1,93 +1,45 @@
 {
   "note": "Written by npm run covers. One entry per product: where the official cover came from and its licence note.",
   "covers": {
-    "bts-map-of-the-soul-7": {
-      "file": "/covers/bts-map-of-the-soul-7/front.jpg",
+    "britney-spears-my-prerogative": {
+      "file": "/covers/britney-spears-my-prerogative/front.jpg",
       "source": "itunes",
-      "sourceUrl": "https://music.apple.com/us/album/map-of-the-soul-7/1599362484?uo=4",
-      "sourceId": "1599362484",
+      "sourceUrl": "https://music.apple.com/us/album/my-prerogative-ep/264787035?uo=4",
+      "sourceId": "264787035",
       "license": "Apple iTunes Search API artwork. © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:32:57.317Z"
+      "fetchedAt": "2026-12-12T12:35:49.167Z"
     },
-    "daft-punk-random-access-memories": {
-      "file": "/covers/daft-punk-random-access-memories/front.jpg",
-      "source": "cover-art-archive",
-      "sourceUrl": "https://musicbrainz.org/release-group/aa997ea0-2936-40bd-884d-3af8a0e064dc",
-      "sourceId": "aa997ea0-2936-40bd-884d-3af8a0e064dc",
-      "license": "Cover Art Archive (coverartarchive.org). Artwork © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:32:20.129Z"
-    },
-    "fleetwood-mac-rumours": {
-      "file": "/covers/fleetwood-mac-rumours/front.jpg",
-      "source": "cover-art-archive",
-      "sourceUrl": "https://musicbrainz.org/release-group/416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6",
-      "sourceId": "416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6",
-      "license": "Cover Art Archive (coverartarchive.org). Artwork © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:32:03.756Z"
-    },
-    "massive-attack-mezzanine": {
-      "file": "/covers/massive-attack-mezzanine/front.jpg",
+    "disturbed-the-sickness": {
+      "file": "/covers/disturbed-the-sickness/front.jpg",
       "source": "itunes",
-      "sourceUrl": "https://music.apple.com/us/album/mezzanine-deluxe/1428684976?uo=4",
-      "sourceId": "1428684976",
+      "sourceUrl": "https://music.apple.com/gb/album/the-sickness/1440857786",
+      "sourceId": "1440857786",
       "license": "Apple iTunes Search API artwork. © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:32:24.508Z"
+      "fetchedAt": "2026-12-12T12:40:00.000Z"
     },
-    "michael-jackson-thriller-cassette": {
-      "file": "/covers/michael-jackson-thriller-cassette/front.jpg",
-      "source": "itunes",
-      "sourceUrl": "https://music.apple.com/us/album/thriller/269572838?uo=4",
-      "sourceId": "269572838",
-      "license": "Apple iTunes Search API artwork. © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:32:51.129Z"
-    },
-    "nas-stillmatic": {
-      "file": "/covers/nas-stillmatic/front.jpg",
+    "michael-buble-christmas": {
+      "file": "/covers/michael-buble-christmas/front.jpg",
       "source": "cover-art-archive",
-      "sourceUrl": "https://musicbrainz.org/release-group/f6893893-e58c-3224-83d9-fe30c3938cd1",
-      "sourceId": "f6893893-e58c-3224-83d9-fe30c3938cd1",
+      "sourceUrl": "https://musicbrainz.org/release-group/dd8ce39e-9a37-4905-a7d0-41ad6b05f9a7",
+      "sourceId": "dd8ce39e-9a37-4905-a7d0-41ad6b05f9a7",
       "license": "Cover Art Archive (coverartarchive.org). Artwork © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:31:48.131Z"
+      "fetchedAt": "2026-12-12T12:34:19.589Z"
     },
-    "newjeans-get-up": {
-      "file": "/covers/newjeans-get-up/front.jpg",
+    "nirvana-bleach": {
+      "file": "/covers/nirvana-bleach/front.jpg",
       "source": "cover-art-archive",
-      "sourceUrl": "https://musicbrainz.org/release-group/d2b0e110-fe62-4c91-9504-5dbfbedf1374",
-      "sourceId": "d2b0e110-fe62-4c91-9504-5dbfbedf1374",
+      "sourceUrl": "https://musicbrainz.org/release-group/f1afec0b-26dd-3db5-9aa1-c91229a74a24",
+      "sourceId": "f1afec0b-26dd-3db5-9aa1-c91229a74a24",
       "license": "Cover Art Archive (coverartarchive.org). Artwork © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:33:20.937Z"
+      "fetchedAt": "2026-12-12T12:34:00.891Z"
     },
-    "nirvana-nevermind-cassette": {
-      "file": "/covers/nirvana-nevermind-cassette/front.jpg",
+    "the-streets-a-grand-dont-come-for-free": {
+      "file": "/covers/the-streets-a-grand-dont-come-for-free/front.jpg",
       "source": "cover-art-archive",
-      "sourceUrl": "https://musicbrainz.org/release-group/1b022e01-4da6-387b-8658-8678046e4cef",
-      "sourceId": "1b022e01-4da6-387b-8658-8678046e4cef",
+      "sourceUrl": "https://musicbrainz.org/release-group/606032a2-ec19-32ca-a7c9-17a32dea72ae",
+      "sourceId": "606032a2-ec19-32ca-a7c9-17a32dea72ae",
       "license": "Cover Art Archive (coverartarchive.org). Artwork © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:32:27.692Z"
-    },
-    "pink-floyd-wish-you-were-here": {
-      "file": "/covers/pink-floyd-wish-you-were-here/front.jpg",
-      "source": "itunes",
-      "sourceUrl": "https://music.apple.com/us/album/wish-you-were-here/1065973975?uo=4",
-      "sourceId": "1065973975",
-      "license": "Apple iTunes Search API artwork. © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:31:52.222Z"
-    },
-    "sade-love-deluxe": {
-      "file": "/covers/sade-love-deluxe/front.jpg",
-      "source": "cover-art-archive",
-      "sourceUrl": "https://musicbrainz.org/release-group/e4a67add-6aab-390c-bb82-53939fb9cd0a",
-      "sourceId": "e4a67add-6aab-390c-bb82-53939fb9cd0a",
-      "license": "Cover Art Archive (coverartarchive.org). Artwork © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:31:41.410Z"
-    },
-    "system-of-a-down-hypnotize": {
-      "file": "/covers/system-of-a-down-hypnotize/front.jpg",
-      "source": "itunes",
-      "sourceUrl": "https://music.apple.com/us/album/hypnotize/159505870?uo=4",
-      "sourceId": "159505870",
-      "license": "Apple iTunes Search API artwork. © its rights holders; shown only to identify the item for sale.",
-      "fetchedAt": "2026-12-10T21:31:37.941Z"
+      "fetchedAt": "2026-12-12T12:34:33.151Z"
     }
   }
 }
