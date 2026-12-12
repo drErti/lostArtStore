@@ -21,7 +21,7 @@ export const formatLabels: Record<FormatSlug, L10n> = {
 };
 
 export const conditionLabels: Record<Condition, L10n> = {
-  sealed: { en: 'Sealed', sq: 'Në celofan' },
+  sealed: { en: 'Sealed', sq: 'Ende e pahapur' },
   'like-new': { en: 'Like new', sq: 'Si e re' },
   good: { en: 'Good', sq: 'E mirë' },
   fair: { en: 'Fair', sq: 'Mesatare' },
@@ -36,7 +36,7 @@ export const roleLabels: Record<CreatorRole, L10n> = {
 };
 
 const defaultNotes: Record<Condition, L10n> = {
-  sealed: { en: 'still in the shrink wrap!', sq: 'ende në celofan!' },
+  sealed: { en: 'still in the shrink wrap!', sq: 'ende e pahapur!' },
   'like-new': { en: 'barely touched!', sq: 'pothuajse e paprekur!' },
   good: { en: 'played with love', sq: 'e dëgjuar me dashuri' },
   fair: { en: 'priced for its scars', sq: 'çmimi sipas plagëve' },
@@ -60,7 +60,7 @@ export function cardMeta(p: Product, lang: string, inStockWord: string): string 
   return fmt;
 }
 
-/** Alt text: “Sade — Love Deluxe, vinyl LP, front cover”. */
+/** Alt text: “Sade - Love Deluxe, vinyl LP, front cover”. */
 export function coverAlt(p: Product, lang: string, viewWord: string): string {
-  return `${p.artist} — ${p.title}, ${formatLabel(p, lang).toLowerCase()}, ${viewWord}`;
+  return `${p.artist} - ${p.title}, ${formatLabel(p, lang).toLowerCase()}, ${viewWord}`;
 }

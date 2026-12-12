@@ -1,4 +1,4 @@
-/** English — copy taken from the mockup boards. Albanian (sq.ts) must have the same shape. */
+/** English - copy taken from the mockup boards. Albanian (sq.ts) must have the same shape. */
 const en = {
   common: {
     inStock: 'In stock',
@@ -34,7 +34,7 @@ const en = {
     styleguide: 'Styleguide',
   },
   hero: {
-    eyebrow: 'Online record & film store — Kosovo',
+    eyebrow: 'Online record & film store - Kosovo',
     lines: [
       [{ t: 'The ' }, { t: 'Lost', o: true }],
       [{ t: 'Art', o: true }, { t: ' of' }],
@@ -50,38 +50,38 @@ const en = {
   marquee: {
     items: [
       'Fresh from the crates',
-      'Sade — Love Deluxe · sealed LP',
-      'System of a Down — Hypnotize · sealed LP',
-      'Nas — Stillmatic · CD',
+      'Sade - Love Deluxe · sealed LP',
+      'System of a Down - Hypnotize · sealed LP',
+      'Nas - Stillmatic · CD',
       'Kenwood P-78 turntable',
     ],
     mobileItems: [
       'Fresh from the crates',
-      'Sade — Love Deluxe · sealed LP',
-      'Nas — Stillmatic · CD',
+      'Sade - Love Deluxe · sealed LP',
+      'Nas - Stillmatic · CD',
       'Kenwood P-78 turntable',
     ],
   },
   fresh: {
-    eyebrow: '01 — New in',
+    eyebrow: '01 - New in',
     title: 'Fresh from the crates',
     titleLines: ['Fresh from', 'the crates'],
     body: 'Sealed, second-hand and hard to find. When a piece is gone, it’s gone.',
   },
   formats: {
-    eyebrow: '02 — Formats',
+    eyebrow: '02 - Formats',
     title: 'Nine crates.',
     titleLines: ['Nine', 'crates.'],
     body: 'From sealed LPs to Criterion editions, K-Pop albums and match-day programmes. If it spins, plays or sits proudly on a shelf, it’s in here.',
     note: 'start with vinyl ↓',
   },
   hifi: {
-    eyebrow: '03 — Hi-fi corner',
+    eyebrow: '03 - Hi-fi corner',
     mobileBody:
       'A classic from Kenwood, one of Japan’s most respected hi-fi brands. Good working condition, with visible wear on the dust cover.',
   },
   stats: {
-    eyebrow: '04 — Shipping & the crew',
+    eyebrow: '04 - Shipping & the crew',
     kosovo: 'Shipping anywhere in Kosovo.',
     region: 'To Albania and North Macedonia.',
     followers: 'People digging with us on Instagram.',
@@ -109,14 +109,14 @@ const en = {
   },
   product: {
     breadcrumb: 'Breadcrumb',
-    inStock: 'In stock — ready to ship',
-    sold: 'Sold — gone to a good home',
-    addToCart: 'Add to cart — {{price}}',
-    inCart: 'In your cart — view cart',
+    inStock: 'In stock - ready to ship',
+    sold: 'Sold - gone to a good home',
+    addToCart: 'Add to cart - {{price}}',
+    inCart: 'In your cart - view cart',
     notifyAnother: 'Tell me if another copy lands',
     askInstagram: 'Ask about this record on Instagram',
     askPiece: 'Ask about this piece on Instagram',
-    photo: '{{title}} — {{view}} photo',
+    photo: '{{title}} - {{view}} photo',
     backToShop: 'Back to the crates',
     format: 'Format',
     condition: 'Condition',
@@ -144,7 +144,7 @@ const en = {
     body: 'Leave your email and we’ll tell you if another copy of “{{title}}” lands in the crates.',
     email: 'Email',
     submit: 'Notify me',
-    done: 'Got it — we’ll write when “{{title}}” lands again.',
+    done: 'Got it - we’ll write when “{{title}}” lands again.',
     invalid: 'Please enter a valid email.',
   },
   cart: {
@@ -155,7 +155,7 @@ const en = {
     shippingNote: 'Shipping: free in Kosovo, +3€ to Albania & North Macedonia.',
     checkout: 'Checkout',
     added: '“{{title}}” added to your cart',
-    already: '“{{title}}” is already in your cart — every piece is one of a kind.',
+    already: '“{{title}}” is already in your cart - every piece is one of a kind.',
     removed: 'Removed from your cart',
     count_one: '{{count}} piece',
     count_other: '{{count}} pieces',
@@ -177,11 +177,11 @@ const en = {
     shipping: 'Shipping',
     free: 'Free',
     total: 'Total',
-    place: 'Place order — pay on delivery',
+    place: 'Place order - pay on delivery',
     or: 'or order by message',
     instagram: 'Order via Instagram DM',
     whatsapp: 'Order via WhatsApp',
-    copied: 'Order text copied — paste it into the Instagram chat.',
+    copied: 'Order text copied - paste it into the Instagram chat.',
     required: 'Please fill in name, phone, city and address.',
     fieldRequired: 'Required',
     fieldPhone: 'Enter a phone number we can call',
@@ -237,7 +237,7 @@ const en = {
     rows: { country: 'Destination', price: 'Shipping', time: 'Delivery' },
     days: '{{days}} working days',
     payment: 'Payment',
-    paymentBody: 'Cash on delivery. You pay the courier when the parcel arrives — no card needed.',
+    paymentBody: 'Cash on delivery. You pay the courier when the parcel arrives - no card needed.',
     pickup: 'Questions?',
     pickupBody: 'Ask anything about a piece or an order on Instagram @lostartstore.',
   },
@@ -248,10 +248,10 @@ const en = {
       'No two copies are the same. A price follows two things: the condition of the piece in front of you, and how hard it is to find another one.',
     gradesTitle: 'Condition grades',
     grades: {
-      sealed: 'Factory sealed, never opened. The shrink wrap is intact — sometimes with a hype sticker.',
+      sealed: 'Factory sealed, never opened. The shrink wrap is intact - sometimes with a hype sticker.',
       'like-new': 'Opened, but played or watched only a handful of times. No marks you would notice.',
       good: 'Clearly used and loved. Light marks or sleeve wear; plays or works without problems.',
-      fair: 'Visible wear, but complete and working. Priced for its scars — described honestly in the photos.',
+      fair: 'Visible wear, but complete and working. Priced for its scars - described honestly in the photos.',
     },
     rarityTitle: 'Rarity',
     rarityBody:
@@ -263,18 +263,18 @@ const en = {
   notFound: {
     eyebrow: 'Error 404',
     title: 'The needle slipped.',
-    stutter: 'The nee— the nee—',
+    stutter: 'The nee- the nee-',
     body: 'This groove is scratched. The page you wanted isn’t on this side of the record.',
     cta: 'Back to the crates',
   },
   seo: {
-    homeTitle: 'Lost Art Store — Records, CDs, films · Kosovo',
+    homeTitle: 'Lost Art Store - Records, CDs, films · Kosovo',
     homeDescription:
       'Online record & film store in Kosovo: LPs, CDs, cassettes, films, Criterion, K-Pop and turntables. Prices follow condition & rarity. Free shipping in Kosovo.',
-    shopTitle: '{{title}} — Lost Art Store',
+    shopTitle: '{{title}} - Lost Art Store',
     shopDescription:
       'Dig the crates: {{title}} at Lost Art Store, Kosovo. Free shipping across Kosovo, +3€ to Albania & North Macedonia.',
-    productDescription: '{{artist}} — {{title}}, {{format}}, {{condition}}. {{price}} at Lost Art Store, Kosovo.',
+    productDescription: '{{artist}} - {{title}}, {{format}}, {{condition}}. {{price}} at Lost Art Store, Kosovo.',
   },
   progress: { top: 'Back to top' },
   styleguide: { title: 'Styleguide' },

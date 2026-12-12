@@ -73,7 +73,7 @@ function Demo({ no, name, children, how }: { no: number; name: string; how: stri
 
 export default function Styleguide() {
   useSeo({
-    title: 'Styleguide — Lost Art Store',
+    title: 'Styleguide - Lost Art Store',
     description: 'Design tokens, components and motion.',
     path: '/styleguide',
     noindex: true,
@@ -141,7 +141,7 @@ export default function Styleguide() {
           note="Big Shoulders (700/800/900) for display, Space Mono (400/700) for text, Mansalva for handwritten notes. Self-hosted with @fontsource."
         >
           <div className="flex flex-col gap-6">
-            <p className="display m-0 text-[clamp(64px,10vw,148px)] font-black leading-[.86]">
+            <p className="display m-0 text-[clamp(64px,10vw,148px)] font-black leading-[1.12]">
               Lost <span className="outline-word">Art</span> <span className="text-pink">Play.</span>
             </p>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -149,12 +149,12 @@ export default function Styleguide() {
               <p className="display m-0 text-[32px] font-extrabold">Big Shoulders 800</p>
               <p className="display m-0 text-[32px] font-black">Big Shoulders 900</p>
               <p className="m-0 text-[15px] leading-[1.6] text-sand">
-                Space Mono 400 — body copy, 14–16px, line-height 1.6.
+                Space Mono 400 - body copy, 14–16px, line-height 1.6.
               </p>
-              <p className="m-0 text-[12px] font-bold uppercase tracking-e14">Space Mono 700 — buttons</p>
+              <p className="m-0 text-[12px] font-bold uppercase tracking-e14">Space Mono 700 - buttons</p>
               <p className="m-0 -rotate-3 font-hand text-[34px] text-pink">still in the shrink wrap!</p>
             </div>
-            <p className="eyebrow">Eyebrow — 13px · .2em · pink</p>
+            <p className="eyebrow">Eyebrow - 13px · .2em · pink</p>
           </div>
         </Block>
 
@@ -380,7 +380,7 @@ export default function Styleguide() {
             <Demo
               no={11}
               name="Sound (off by default)"
-              how="Needle drop, crackle on the record, tick when a disc lands. Generated with WebAudio — no files to download."
+              how="Needle drop, crackle on the record, tick when a disc lands. Generated with WebAudio - no files to download."
             >
               <button type="button" className={btn} onClick={() => needleDrop()}>
                 Needle
@@ -407,12 +407,12 @@ export default function Styleguide() {
 
         <section aria-label="Marquee" className="border-t border-hair-12 py-10">
           <p className="eyebrow mx-auto mb-6 max-w-page px-5 md:px-16">
-            13 — Marquee (speeds up with scroll, reverses on scroll up)
+            13 - Marquee (speeds up with scroll, reverses on scroll up)
           </p>
           <Marquee />
         </section>
         <p className="eyebrow mx-auto max-w-page px-5 pb-6 md:px-16">
-          14 — Footer: hover the title to fill it; the record spins faster while in view ↓
+          14 - Footer: hover the title to fill it; the record spins faster while in view ↓
         </p>
       </main>
       <Footer />

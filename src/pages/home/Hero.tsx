@@ -219,7 +219,7 @@ export function Hero() {
           <h1
             id="hero-title"
             aria-label={t('hero.label')}
-            className="display m-0 flex flex-col text-[76px] font-black leading-[.86] md:text-[clamp(64px,10.3vw,148px)] md:tracking-[-.01em]"
+            className="display m-0 flex flex-col text-[76px] font-black leading-[1.12] md:text-[clamp(64px,10.3vw,148px)] md:tracking-[-.01em]"
           >
             {lines.map((line, i) => (
               <HeadlineLine

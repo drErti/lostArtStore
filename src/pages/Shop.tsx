@@ -98,8 +98,8 @@ function ShopView({ categorySlug }: { categorySlug?: CategorySlug }) {
           />
           <div className="relative mx-auto flex max-w-page flex-col gap-4 px-5 pb-10 pt-10 md:flex-row md:items-end md:justify-between md:gap-10 md:px-16 md:pb-16 md:pt-20">
             <div className="flex flex-col gap-3 md:gap-4">
-              <p className="eyebrow">{category ? `${category.no} — ${tx(category.sub, lang)}` : t('shop.eyebrow')}</p>
-              <h1 className="display m-0 text-[64px] font-black leading-[.86] md:text-[clamp(72px,9vw,132px)]">
+              <p className="eyebrow">{category ? `${category.no} - ${tx(category.sub, lang)}` : t('shop.eyebrow')}</p>
+              <h1 className="display m-0 text-[64px] font-black leading-[1.12] md:text-[clamp(72px,9vw,132px)]">
                 {title}
               </h1>
               <p className="m-0 text-[13px] uppercase tracking-e14 text-stone" aria-live="polite">

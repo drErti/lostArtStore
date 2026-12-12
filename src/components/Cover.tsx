@@ -24,7 +24,7 @@ interface CoverProps {
   priority?: boolean;
   className?: string;
   style?: CSSProperties;
-  /** Placeholder text when there is no image yet (mockup: “Love Deluxe — LP photo”). */
+  /** Placeholder text when there is no image yet (mockup: “Love Deluxe - LP photo”). */
   placeholderLabel?: string;
   ringWear?: boolean;
 }
@@ -121,7 +121,7 @@ export function CoverPlaceholder({
   return (
     <div
       role="img"
-      aria-label={`${product.artist} — ${product.title}`}
+      aria-label={`${product.artist} - ${product.title}`}
       className={cn('sleeve-img relative w-full overflow-hidden bg-slot', className)}
       style={{ aspectRatio: ratio[kind], ...style }}
     >
@@ -141,7 +141,7 @@ export function CoverPlaceholder({
         <span className="font-mono text-[10px] uppercase tracking-e10 text-ash md:text-[11px]">
           {label ?? product.artist}
         </span>
-        <span className="display line-clamp-3 text-[clamp(18px,2.4vw,30px)] font-extrabold leading-[.92] text-[#d9d2c4]">
+        <span className="display line-clamp-3 text-[clamp(18px,2.4vw,30px)] font-extrabold leading-[1.12] text-[#d9d2c4]">
           {product.title}
         </span>
       </span>

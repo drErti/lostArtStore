@@ -1,6 +1,6 @@
 import type { Dict } from './en';
 
-/** Shqip — gjuha kryesore e faqes. */
+/** Shqip - gjuha kryesore e faqes. */
 const sq: Dict = {
   common: {
     inStock: 'Në stok',
@@ -36,7 +36,7 @@ const sq: Dict = {
     styleguide: 'Stili',
   },
   hero: {
-    eyebrow: 'Dyqan online për pllaka & filma — Kosovë',
+    eyebrow: 'Dyqan online për pllaka & filma - Kosovë',
     lines: [
       [{ t: 'Arti', o: true }, { t: ' i' }],
       [{ t: 'Humbur', o: true }, { t: '.' }],
@@ -56,38 +56,38 @@ const sq: Dict = {
   marquee: {
     items: [
       'Sapo nga arkat',
-      'Sade — Love Deluxe · LP në celofan',
-      'System of a Down — Hypnotize · LP në celofan',
-      'Nas — Stillmatic · CD',
+      'Sade - Love Deluxe · LP ende e pahapur',
+      'System of a Down - Hypnotize · LP ende e pahapur',
+      'Nas - Stillmatic · CD',
       'Gramafon Kenwood P-78',
     ],
     mobileItems: [
       'Sapo nga arkat',
-      'Sade — Love Deluxe · LP në celofan',
-      'Nas — Stillmatic · CD',
+      'Sade - Love Deluxe · LP ende e pahapur',
+      'Nas - Stillmatic · CD',
       'Gramafon Kenwood P-78',
     ],
   },
   fresh: {
-    eyebrow: '01 — Të reja',
+    eyebrow: '01 - Të reja',
     title: 'Sapo nga arkat',
     titleLines: ['Sapo nga', 'arkat'],
-    body: 'Në celofan, të përdorura dhe të rralla. Kur ikën një copë, ikën përgjithmonë.',
+    body: 'Ende të pahapura, të përdorura dhe të rralla. Kur ikën një copë, ikën përgjithmonë.',
   },
   formats: {
-    eyebrow: '02 — Formatet',
+    eyebrow: '02 - Formatet',
     title: 'Nëntë arka.',
     titleLines: ['Nëntë', 'arka.'],
-    body: 'Nga LP në celofan te botimet Criterion, albumet K-Pop dhe programet e ndeshjeve. Nëse rrotullohet, luan apo rri krenar në raft, e ke këtu.',
+    body: 'Nga LP ende të pahapura te botimet Criterion, albumet K-Pop dhe programet e ndeshjeve. Nëse rrotullohet, luan apo rri krenar në raft, e ke këtu.',
     note: 'fillo me vinilin ↓',
   },
   hifi: {
-    eyebrow: '03 — Këndi hi-fi',
+    eyebrow: '03 - Këndi hi-fi',
     mobileBody:
       'Një klasik nga Kenwood, një nga markat hi-fi më të çmuara të Japonisë. Funksionon mirë, me shenja të dukshme në kapak.',
   },
   stats: {
-    eyebrow: '04 — Dërgesa & ekipi',
+    eyebrow: '04 - Dërgesa & ekipi',
     kosovo: 'Dërgesa kudo në Kosovë.',
     region: 'Për Shqipëri dhe Maqedoni të Veriut.',
     followers: 'Njerëz që gërmojnë me ne në Instagram.',
@@ -115,14 +115,14 @@ const sq: Dict = {
   },
   product: {
     breadcrumb: 'Navigimi',
-    inStock: 'Në stok — gati për dërgim',
-    sold: 'Shitur — shkoi në duar të mira',
-    addToCart: 'Shto në shportë — {{price}}',
-    inCart: 'Në shportë — shih shportën',
+    inStock: 'Në stok - gati për dërgim',
+    sold: 'Shitur - shkoi në duar të mira',
+    addToCart: 'Shto në shportë - {{price}}',
+    inCart: 'Në shportë - shih shportën',
     notifyAnother: 'Më njofto nëse vjen një kopje tjetër',
     askInstagram: 'Pyet për këtë pllakë në Instagram',
     askPiece: 'Pyet për këtë copë në Instagram',
-    photo: '{{title}} — foto: {{view}}',
+    photo: '{{title}} - foto: {{view}}',
     backToShop: 'Kthehu te arkat',
     format: 'Formati',
     condition: 'Gjendja',
@@ -133,7 +133,7 @@ const sq: Dict = {
     moreEyebrow: 'Vazhdo gërmimin',
     moreTitle: 'Më shumë nga arkat',
     allIn: 'Më shumë {{category}}',
-    views: { front: 'Para', back: 'Pas', spine: 'Shpina', seal: 'Celofani', label: 'Etiketa', detail: 'Detaj' },
+    views: { front: 'Para', back: 'Pas', spine: 'Shpina', seal: 'Ambalazhi', label: 'Etiketa', detail: 'Detaj' },
     openImage: 'Hap foton: {{view}}',
     notFound: 'Kjo copë nuk është në arka.',
   },
@@ -150,7 +150,7 @@ const sq: Dict = {
     body: 'Na lër email-in dhe të njoftojmë nëse në arka vjen një kopje tjetër e „{{title}}“.',
     email: 'Email-i',
     submit: 'Më njofto',
-    done: 'U shënua — të shkruajmë kur „{{title}}“ të kthehet.',
+    done: 'U shënua - të shkruajmë kur „{{title}}“ të kthehet.',
     invalid: 'Shkruaj një email të vlefshëm.',
   },
   cart: {
@@ -161,7 +161,7 @@ const sq: Dict = {
     shippingNote: 'Dërgesa: falas në Kosovë, +3€ për Shqipëri & Maqedoni të Veriut.',
     checkout: 'Vazhdo me porosinë',
     added: '„{{title}}“ u shtua në shportë',
-    already: '„{{title}}“ është tashmë në shportë — çdo copë është unike.',
+    already: '„{{title}}“ është tashmë në shportë - çdo copë është unike.',
     removed: 'U hoq nga shporta',
     count_one: '{{count}} copë',
     count_other: '{{count}} copë',
@@ -183,11 +183,11 @@ const sq: Dict = {
     shipping: 'Dërgesa',
     free: 'Falas',
     total: 'Totali',
-    place: 'Dërgo porosinë — paguaj në dorëzim',
+    place: 'Dërgo porosinë - paguaj në dorëzim',
     or: 'ose porosit me mesazh',
     instagram: 'Porosit në Instagram (DM)',
     whatsapp: 'Porosit në WhatsApp',
-    copied: 'Teksti i porosisë u kopjua — ngjite në bisedën në Instagram.',
+    copied: 'Teksti i porosisë u kopjua - ngjite në bisedën në Instagram.',
     required: 'Plotëso emrin, telefonin, qytetin dhe adresën.',
     fieldRequired: 'E detyrueshme',
     fieldPhone: 'Shkruaj një numër ku mund të të thërrasim',
@@ -248,7 +248,7 @@ const sq: Dict = {
     rows: { country: 'Destinacioni', price: 'Dërgesa', time: 'Afati' },
     days: '{{days}} ditë pune',
     payment: 'Pagesa',
-    paymentBody: 'Paguan në dorëzim. Korrierit i paguan kur vjen pakoja — pa kartelë.',
+    paymentBody: 'Paguan në dorëzim. Korrierit i paguan kur vjen pakoja - pa kartelë.',
     pickup: 'Pyetje?',
     pickupBody: 'Pyet çfarëdo për një copë ose për një porosi në Instagram @lostartstore.',
   },
@@ -259,10 +259,10 @@ const sq: Dict = {
       'Nuk ka dy kopje njësoj. Çmimi ndjek dy gjëra: gjendjen e copës që ke përpara dhe sa e vështirë është të gjesh një tjetër.',
     gradesTitle: 'Shkallët e gjendjes',
     grades: {
-      sealed: 'E mbyllur nga fabrika, kurrë e hapur. Celofani është i paprekur — ndonjëherë me stikerin origjinal.',
+      sealed: 'E mbyllur nga fabrika, kurrë e hapur. Ambalazhi është i paprekur - ndonjëherë me stikerin origjinal.',
       'like-new': 'E hapur, por e dëgjuar apo e parë vetëm disa herë. Asnjë shenjë që do ta vëreje.',
       good: 'Qartë e përdorur dhe e dashur. Shenja të lehta ose kopertinë pak e konsumuar; luan ose punon pa probleme.',
-      fair: 'Konsumim i dukshëm, por e plotë dhe funksionale. Çmimi sipas plagëve — të treguara ndershmërisht në foto.',
+      fair: 'Konsumim i dukshëm, por e plotë dhe funksionale. Çmimi sipas plagëve - të treguara ndershmërisht në foto.',
     },
     rarityTitle: 'Rrallësia',
     rarityBody:
@@ -274,18 +274,18 @@ const sq: Dict = {
   notFound: {
     eyebrow: 'Gabim 404',
     title: 'Gjilpëra rrëshqiti.',
-    stutter: 'Gjilpë— gjilpë—',
+    stutter: 'Gjilpë- gjilpë-',
     body: 'Ky brazd është i gërvishtur. Faqja që kërkove nuk është në këtë anë të pllakës.',
     cta: 'Kthehu te arkat',
   },
   seo: {
-    homeTitle: 'Lost Art Store — Pllaka, CD, filma · Kosovë',
+    homeTitle: 'Lost Art Store - Pllaka, CD, filma · Kosovë',
     homeDescription:
       'Dyqan online në Kosovë për LP, CD, kaseta, filma, Criterion, K-Pop dhe gramafonë. Çmimet sipas gjendjes dhe rrallësisë. Dërgesa falas në Kosovë.',
-    shopTitle: '{{title}} — Lost Art Store',
+    shopTitle: '{{title}} - Lost Art Store',
     shopDescription:
       'Gërmo arkat: {{title}} te Lost Art Store, Kosovë. Dërgesa falas në Kosovë, +3€ për Shqipëri & Maqedoni të Veriut.',
-    productDescription: '{{artist}} — {{title}}, {{format}}, {{condition}}. {{price}} te Lost Art Store, Kosovë.',
+    productDescription: '{{artist}} - {{title}}, {{format}}, {{condition}}. {{price}} te Lost Art Store, Kosovë.',
   },
   progress: { top: 'Kthehu lart' },
   styleguide: { title: 'Stili' },

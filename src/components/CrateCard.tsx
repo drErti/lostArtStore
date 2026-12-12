@@ -125,7 +125,7 @@ export function CrateCard({ product, sizes = SIZES.card }: { product: Product; s
         <p className="m-0 text-[10px] uppercase tracking-e12 text-ash md:text-[12px] md:tracking-e14">
           {cardMeta(product, lang, t('common.inStock'))}
         </p>
-        <h3 className="display m-0 text-[22px] font-extrabold leading-none md:text-[32px]">
+        <h3 className="display m-0 text-[22px] font-extrabold leading-[1.12] md:text-[32px]">
           <Link to={href} className="no-underline">
             {product.title}
           </Link>

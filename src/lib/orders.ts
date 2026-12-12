@@ -74,7 +74,7 @@ export function buildOrderMessage(order: Order, l: MessageLabels): string {
   const lines = [
     l.header,
     '',
-    ...order.lines.map((x) => `• ${x.artist} — ${x.title} (${x.format}) — ${price(x.price)}`),
+    ...order.lines.map((x) => `• ${x.artist} - ${x.title} (${x.format}) - ${price(x.price)}`),
     '',
     `${l.shipping}: ${order.shipping === 0 ? l.free : price(order.shipping)} (${country})`,
     `${l.total}: ${price(order.total)}`,
@@ -109,7 +109,7 @@ export async function submitOrder(order: Order): Promise<boolean> {
     const prev = JSON.parse(localStorage.getItem(STORE_KEY) ?? '[]') as Order[];
     localStorage.setItem(STORE_KEY, JSON.stringify([order, ...prev].slice(0, 20)));
   } catch {
-    /* storage full or blocked — the order still shows on screen */
+    /* storage full or blocked - the order still shows on screen */
   }
   return true;
 }

@@ -52,7 +52,7 @@ export default function Checkout() {
   const [orderId] = useState(() => makeOrderId());
 
   useSeo({
-    title: `${t('checkout.title')} — Lost Art Store`,
+    title: `${t('checkout.title')} - Lost Art Store`,
     description: t('checkout.intro'),
     path: '/checkout',
     noindex: true,
@@ -119,7 +119,7 @@ export default function Checkout() {
             <p className="eyebrow">
               {t('checkout.eyebrow')} · #{order.id}
             </p>
-            <h1 className="display m-0 text-[64px] font-black leading-[.86] md:text-[clamp(72px,9vw,128px)]">
+            <h1 className="display m-0 text-[64px] font-black leading-[1.12] md:text-[clamp(72px,9vw,128px)]">
               {t('checkout.successTitle')}
             </h1>
             <p className="m-0 max-w-[560px] text-[15px] leading-[1.6] text-sand">
@@ -160,7 +160,7 @@ export default function Checkout() {
         <main id="main">
           <section className="mx-auto flex max-w-page flex-col items-start gap-6 px-5 pb-24 pt-14 md:px-16 md:pt-24">
             <p className="eyebrow">{t('checkout.eyebrow')}</p>
-            <h1 className="display m-0 text-[56px] font-black leading-[.88] md:text-[clamp(64px,8vw,112px)]">
+            <h1 className="display m-0 text-[56px] font-black leading-[1.12] md:text-[clamp(64px,8vw,112px)]">
               {t('checkout.emptyTitle')}
             </h1>
             <p className="m-0 max-w-[480px] text-[15px] leading-[1.6] text-sand">{t('cart.empty')}</p>
@@ -189,7 +189,7 @@ export default function Checkout() {
             <p className="eyebrow">{t('checkout.eyebrow')}</p>
             <h1
               id="checkout-title"
-              className="display m-0 text-[60px] font-black leading-[.86] md:text-[clamp(72px,9vw,128px)]"
+              className="display m-0 text-[60px] font-black leading-[1.12] md:text-[clamp(72px,9vw,128px)]"
             >
               {t('checkout.title')}
             </h1>
@@ -245,7 +245,7 @@ export default function Checkout() {
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c} value={c}>
-                        {tx(shop.shipping[c].label, lang)} —{' '}
+                        {tx(shop.shipping[c].label, lang)} -{' '}
                         {shop.shipping[c].price === 0 ? t('checkout.free') : `+${price(shop.shipping[c].price)}`}
                       </option>
                     ))}

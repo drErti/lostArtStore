@@ -16,7 +16,7 @@ import { Cover, SIZES } from '../../components/Cover';
 import { TapeCounter } from '../../components/TapeCounter';
 import { ArrowIcon, InstagramIcon } from '../../components/Icons';
 
-/* ------------------------------------------------------- 01 — New in */
+/* ------------------------------------------------------- 01 - New in */
 
 export function NewIn() {
   const { t } = useTranslation();
@@ -34,7 +34,7 @@ export function NewIn() {
           <p className="eyebrow">{t('fresh.eyebrow')}</p>
           <h2
             id="fresh-title"
-            className="display m-0 text-[52px] font-black leading-[.9] md:text-[clamp(52px,6.7vw,96px)]"
+            className="display m-0 text-[52px] font-black leading-[1.12] md:text-[clamp(52px,6.7vw,96px)]"
           >
             {lines.map((l, i) => (
               <span key={i} className="block md:inline">
@@ -62,7 +62,7 @@ export function NewIn() {
   );
 }
 
-/* ---------------------------------------------------- 02 — Formats */
+/* ---------------------------------------------------- 02 - Formats */
 
 export function Formats() {
   const { t, i18n } = useTranslation();
@@ -71,7 +71,7 @@ export function Formats() {
   const titleLines = t('formats.titleLines', { returnObjects: true }) as string[];
 
   // Rows are pulled out of the crate one after another when the list scrolls into view
-  // (CSS transitions on transform/opacity — they run on the compositor, not per frame in JS).
+  // (CSS transitions on transform/opacity - they run on the compositor, not per frame in JS).
   useEffect(() => {
     const nav = navRef.current;
     if (reduced || !nav || !('IntersectionObserver' in window)) return;
@@ -102,7 +102,7 @@ export function Formats() {
           <p className="eyebrow mb-3 md:mb-0">{t('formats.eyebrow')}</p>
           <h2
             id="formats-title"
-            className="display mb-7 mt-0 text-[64px] font-black leading-[.86] md:mb-0 md:text-[clamp(64px,8.4vw,120px)]"
+            className="display mb-7 mt-0 text-[64px] font-black leading-[1.12] md:mb-0 md:text-[clamp(64px,8.4vw,120px)]"
           >
             {titleLines.map((l, i) => (
               <span key={i} className="block">
@@ -147,7 +147,7 @@ export function Formats() {
   );
 }
 
-/* --------------------------------------------------- 03 — Hi-fi corner */
+/* --------------------------------------------------- 03 - Hi-fi corner */
 
 export function HiFi() {
   const { t, i18n } = useTranslation();
@@ -183,14 +183,14 @@ export function HiFi() {
             kind="photo"
             alt={coverAlt(product, lang, t('common.front'))}
             sizes={SIZES.hifi}
-            placeholderLabel={`${product.title} — ${t('product.views.front')}`}
+            placeholderLabel={`${product.title} - ${t('product.views.front')}`}
           />
         </Link>
         <div className="flex flex-col gap-3.5 md:gap-5">
           <p className="eyebrow">{t('hifi.eyebrow')}</p>
           <h2
             id="hifi-title"
-            className="display m-0 text-[56px] font-black leading-[.88] md:text-[clamp(56px,6.7vw,96px)]"
+            className="display m-0 text-[56px] font-black leading-[1.12] md:text-[clamp(56px,6.7vw,96px)]"
           >
             <Link to={href} className="no-underline">
               {product.title}
@@ -240,7 +240,7 @@ export function SpecRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-/* ------------------------------------------- 04 — Shipping & the crew */
+/* ------------------------------------------- 04 - Shipping & the crew */
 
 export function Stats() {
   const { t, i18n } = useTranslation();

@@ -13,7 +13,7 @@ export function PageHead({ eyebrow, title, intro }: { eyebrow: string; title: st
       <div className="relative mx-auto flex max-w-page flex-col gap-4 px-5 pb-10 pt-12 md:gap-6 md:px-16 md:pb-16 md:pt-24">
         <p className="eyebrow">{eyebrow}</p>
         <motion.h1
-          className="display m-0 text-[60px] font-black leading-[.86] md:text-[clamp(72px,9vw,132px)]"
+          className="display m-0 text-[60px] font-black leading-[1.12] md:text-[clamp(72px,9vw,132px)]"
           initial={reduced ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}

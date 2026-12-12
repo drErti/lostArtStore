@@ -12,7 +12,7 @@ const COUNTRIES: CountryCode[] = ['XK', 'AL', 'MK'];
 export default function Shipping() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
-  useSeo({ title: `${t('shipping.title')} — Lost Art Store`, description: t('shipping.intro'), path: '/shipping' });
+  useSeo({ title: `${t('shipping.title')} - Lost Art Store`, description: t('shipping.intro'), path: '/shipping' });
 
   return (
     <>

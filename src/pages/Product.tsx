@@ -75,7 +75,7 @@ function ProductView({ product }: { product: ProductT }) {
     return list;
   }, [product, views, main, lang, t]);
 
-  // Title: “Love” / outlined “Deluxe” — the last word is outlined when there are two or more.
+  // Title: “Love” / outlined “Deluxe” - the last word is outlined when there are two or more.
   const words = product.title.split(' ');
   const head = words.length > 1 ? words.slice(0, -1).join(' ') : product.title;
   const tail = words.length > 1 ? words[words.length - 1] : null;
@@ -84,7 +84,7 @@ function ProductView({ product }: { product: ProductT }) {
   const pagePath = `/product/${product.slug}`;
   const ogImage = main ? `${main.square.base}-1200.jpg` : '/og.jpg';
   useSeo({
-    title: `${product.artist} — ${product.title} · ${fmt} — Lost Art Store`,
+    title: `${product.artist} - ${product.title} · ${fmt} - Lost Art Store`,
     description: t('seo.productDescription', {
       artist: product.artist,
       title: product.title,
@@ -136,7 +136,7 @@ function ProductView({ product }: { product: ProductT }) {
             </>
           )}
           <span className="text-cream" aria-current="page">
-            {product.artist} — {product.title}
+            {product.artist} - {product.title}
           </span>
         </nav>
 
@@ -200,7 +200,7 @@ function ProductView({ product }: { product: ProductT }) {
                 <h1
                   id="product-title"
                   className={cn(
-                    'display m-0 flex flex-col font-black leading-[.86]',
+                    'display m-0 flex flex-col font-black leading-[1.12]',
                     long ? 'text-[clamp(52px,6.4vw,96px)]' : 'text-[clamp(64px,9.7vw,140px)]',
                   )}
                 >
@@ -299,7 +299,7 @@ function ProductView({ product }: { product: ProductT }) {
                   <p className="eyebrow">{t('product.moreEyebrow')}</p>
                   <h2
                     id="more-title"
-                    className="display m-0 text-[44px] font-black leading-[.9] md:text-[clamp(48px,4.5vw,64px)]"
+                    className="display m-0 text-[44px] font-black leading-[1.12] md:text-[clamp(48px,4.5vw,64px)]"
                   >
                     {t('product.moreTitle')}
                   </h2>
@@ -403,12 +403,12 @@ function productJsonLd(p: ProductT, fmt: string, main: ImageEntry | undefined, o
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: `${p.artist} — ${p.title}`,
+    name: `${p.artist} - ${p.title}`,
     sku: p.slug,
     category: fmt,
     brand: { '@type': 'Brand', name: p.artist },
     image: [absoluteUrl(main ? `${main.square.base}-1200.jpg` : ogImage)],
-    description: p.description?.en ?? `${p.artist} — ${p.title}, ${fmt}.`,
+    description: p.description?.en ?? `${p.artist} - ${p.title}, ${fmt}.`,
     ...(p.year ? { releaseDate: String(p.year) } : {}),
     offers: {
       '@type': 'Offer',

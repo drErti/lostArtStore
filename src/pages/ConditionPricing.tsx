@@ -55,7 +55,7 @@ export default function ConditionPricing() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   useSeo({
-    title: `${t('conditionPage.title')} — Lost Art Store`,
+    title: `${t('conditionPage.title')} - Lost Art Store`,
     description: t('conditionPage.intro'),
     path: '/condition-pricing',
   });
@@ -82,7 +82,7 @@ export default function ConditionPricing() {
                 <GradeRecord grade={c} />
                 <div className="flex flex-col gap-2">
                   <span className="text-[11px] text-ash md:text-[13px]">0{i + 1}</span>
-                  <h3 className="display m-0 text-[36px] font-black leading-none md:text-[52px]">
+                  <h3 className="display m-0 text-[36px] font-black leading-[1.12] md:text-[52px]">
                     {tx(conditionLabels[c], lang)}
                   </h3>
                   <p className="m-0 max-w-[420px] text-[13px] leading-[1.6] text-sand md:text-[14px]">

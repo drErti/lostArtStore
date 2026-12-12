@@ -9,7 +9,7 @@ import { Tonearm } from '../components/discs/Tonearm';
 import { ArrowIcon } from '../components/Icons';
 import { FooterCompact } from '../components/layout/Footer';
 
-/** 404 — a scratched record that keeps skipping, and a headline that skips with it. */
+/** 404 - a scratched record that keeps skipping, and a headline that skips with it. */
 export default function NotFound() {
   const { t } = useTranslation();
   const reduced = useReducedMotion();
@@ -18,7 +18,7 @@ export default function NotFound() {
   const [stuck, setStuck] = useState(!reduced);
   const [replay, setReplay] = useState(0);
 
-  useSeo({ title: `${title} — Lost Art Store`, description: t('notFound.body'), path: '/404', noindex: true });
+  useSeo({ title: `${title} - Lost Art Store`, description: t('notFound.body'), path: '/404', noindex: true });
 
   useEffect(() => {
     if (reduced) return;
@@ -39,7 +39,7 @@ export default function NotFound() {
           <div className="relative z-[2] flex flex-col items-start gap-6">
             <p className="eyebrow">{t('notFound.eyebrow')}</p>
             <h1
-              className="display m-0 text-[64px] font-black leading-[.86] md:text-[clamp(72px,9vw,136px)]"
+              className="display m-0 text-[64px] font-black leading-[1.16] md:text-[clamp(72px,9vw,136px)] md:leading-[1.12]"
               aria-label={title}
               onMouseEnter={() => !reduced && !stuck && setReplay((n) => n + 1)}
             >

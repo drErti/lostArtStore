@@ -1,5 +1,5 @@
 /**
- * npm run icons — app icons and the default Open Graph image, drawn from public/logo.svg.
+ * npm run icons - app icons and the default Open Graph image, drawn from public/logo.svg.
  *   public/icons/icon-192.png, icon-512.png, apple-touch-icon.png (180)
  *   public/og.jpg (1200×630)
  * Run again after changing the logo or the accent colour.
@@ -70,7 +70,7 @@ async function og() {
       <text x="64" y="540" font-size="150" letter-spacing="2" fill="${PINK}">STORE</text>
     </g>
     <g font-family="'Space Mono', 'Courier New', monospace" font-size="20" fill="#A39C8E" letter-spacing="4">
-      <text x="68" y="96">LPS · CDS · FILMS — KOSOVO</text>
+      <text x="68" y="96">LPS · CDS · FILMS - KOSOVO</text>
     </g>
   </svg>`);
   const record = await sharp(recordSvg(recordSize)).png().toBuffer();

@@ -60,7 +60,7 @@ export interface Product {
   views?: PhotoView[];
   /** ISO date, newest first in “Fresh from the crates”. */
   addedAt: string;
-  /** Show in “01 — New in” on the home page. */
+  /** Show in “01 - New in” on the home page. */
   fresh?: boolean;
 }
 
@@ -77,7 +77,7 @@ export const products: Product[] = [
     category: 'vinyl',
     format: 'lp',
     condition: 'sealed',
-    conditionText: { en: 'Brand new, still sealed', sq: 'E re, ende në celofan' },
+    conditionText: { en: 'Brand new, still sealed', sq: 'E re, ende e pahapur' },
     price: 35,
     stock: 'sold',
     disc: 'lp',
@@ -93,14 +93,14 @@ export const products: Product[] = [
     category: 'vinyl',
     format: 'lp',
     condition: 'sealed',
-    conditionText: { en: 'Brand new, still sealed', sq: 'E re, ende në celofan' },
+    conditionText: { en: 'Brand new, still sealed', sq: 'E re, ende e pahapur' },
     price: 37,
     // The home board shows this sold, the product board shows it available.
     // It is in stock here so the product page matches its board; flip to 'sold' when it goes.
     stock: 'in_stock',
     disc: 'lp',
     label: '#2B5630',
-    note: { en: 'still in the shrink wrap!', sq: 'ende në celofan!' },
+    note: { en: 'still in the shrink wrap!', sq: 'ende e pahapur!' },
     year: 1992,
     addedAt: '2026-12-07',
     fresh: true,
@@ -111,7 +111,7 @@ export const products: Product[] = [
     artist: 'Nas',
     category: 'cds',
     format: 'cd',
-    condition: 'like-new', // PLACEHOLDER — confirm condition
+    condition: 'like-new', // PLACEHOLDER - confirm condition
     price: 13,
     stock: 'in_stock',
     disc: 'cd',
@@ -125,7 +125,7 @@ export const products: Product[] = [
     artist: 'Pink Floyd',
     category: 'cds',
     format: 'cd',
-    condition: 'good', // PLACEHOLDER — confirm condition
+    condition: 'good', // PLACEHOLDER - confirm condition
     price: 13,
     stock: 'sold',
     disc: 'cd',
@@ -189,7 +189,7 @@ export const products: Product[] = [
     category: 'vinyl',
     format: '2lp',
     condition: 'sealed',
-    conditionText: { en: 'Brand new, still sealed', sq: 'E re, ende në celofan' },
+    conditionText: { en: 'Brand new, still sealed', sq: 'E re, ende e pahapur' },
     price: 45, // PLACEHOLDER
     stock: 'in_stock',
     disc: 'lp',
@@ -272,7 +272,7 @@ export const products: Product[] = [
   },
   {
     slug: 'the-sopranos-complete-series',
-    title: 'The Sopranos — The Complete Series',
+    title: 'The Sopranos - The Complete Series',
     artist: 'HBO',
     creatorRole: 'publisher',
     category: 'tv-series',
@@ -327,7 +327,7 @@ export const products: Product[] = [
     category: 'criterion',
     format: 'bluray',
     condition: 'sealed',
-    conditionText: { en: 'Brand new, still sealed', sq: 'E re, ende në celofan' },
+    conditionText: { en: 'Brand new, still sealed', sq: 'E re, ende e pahapur' },
     price: 35, // PLACEHOLDER
     stock: 'in_stock',
     disc: 'case',
@@ -343,7 +343,7 @@ export const products: Product[] = [
     category: 'kpop',
     format: 'kpop-album',
     condition: 'sealed',
-    conditionText: { en: 'Sealed, random photocard inside', sq: 'Në celofan, me photocard të rastësishme' },
+    conditionText: { en: 'Sealed, random photocard inside', sq: 'Ende e pahapur, me photocard të rastësishme' },
     price: 25, // PLACEHOLDER
     stock: 'in_stock',
     disc: 'cd',
@@ -388,7 +388,7 @@ export const products: Product[] = [
     format: 'programme',
     condition: 'fair',
     conditionText: { en: 'Folded once, all pages present', sq: 'E palosur një herë, të gjitha faqet' },
-    price: 8, // PLACEHOLDER — replace with a real programme from stock
+    price: 8, // PLACEHOLDER - replace with a real programme from stock
     stock: 'in_stock',
     disc: 'none',
     coverKind: 'poster',

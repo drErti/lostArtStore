@@ -101,7 +101,7 @@ export function Footer() {
         <div className="flex items-center justify-between gap-4">
           <FillTitle
             lines={lines}
-            className="text-[64px] leading-[.85] [&_.outline-word]:[-webkit-text-stroke-width:1.5px]"
+            className="text-[64px] leading-[1.16] [&_.outline-word]:[-webkit-text-stroke-width:1.5px]"
           />
           <FooterRecord className="relative h-24 w-24 flex-none" shadow="0 0 0 1px #000, 0 14px 30px rgba(0,0,0,.8)" />
         </div>
@@ -150,7 +150,7 @@ export function Footer() {
       {/* desktop */}
       <div className="mx-auto hidden max-w-page flex-col gap-[72px] px-16 pb-10 pt-24 md:flex">
         <div className="flex flex-wrap items-center justify-between gap-10">
-          <FillTitle lines={lines} className="text-[clamp(72px,12vw,176px)] leading-[.85]" />
+          <FillTitle lines={lines} className="text-[clamp(72px,12vw,176px)] leading-[1.12]" />
           <FooterRecord className="relative h-60 w-60 flex-none" shadow="0 0 0 1px #000, 0 30px 80px rgba(0,0,0,.8)" />
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-10 text-[13px] leading-[2]">
