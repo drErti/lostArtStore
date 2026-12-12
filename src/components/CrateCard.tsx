@@ -10,6 +10,7 @@ import { useAddToCart } from '../lib/useAddToCart';
 import { useUI } from '../store/ui';
 import { useCart } from '../store/cart';
 import { Cover, SIZES } from './Cover';
+import { GrooveCanvas } from './discs/Discs';
 import { SoldStamp } from './SoldStamp';
 import { BellIcon, PlusIcon } from './Icons';
 
@@ -35,13 +36,24 @@ export function CrateCard({ product, sizes = SIZES.card }: { product: Product; s
   const srx = useSpring(rx, { stiffness: 180, damping: 18 });
   const sry = useSpring(ry, { stiffness: 180, damping: 18 });
   const tilt = fine && !reduced;
+  const tiltRect = useRef<DOMRect | null>(null);
+  const tiltPending = useRef({ x: 0, y: 0, queued: false });
+  const onTiltEnter = () => {
+    tiltRect.current = sleeveRef.current?.getBoundingClientRect() ?? null;
+  };
   const onMove = (e: MouseEvent) => {
-    if (!tilt || !sleeveRef.current) return;
-    const r = sleeveRef.current.getBoundingClientRect();
-    const px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-    const py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-    ry.set(px * 6);
-    rx.set(-py * 6);
+    if (!tilt) return;
+    const r = tiltRect.current;
+    if (!r || r.width === 0) return;
+    tiltPending.current.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+    tiltPending.current.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+    if (tiltPending.current.queued) return;
+    tiltPending.current.queued = true;
+    requestAnimationFrame(() => {
+      tiltPending.current.queued = false;
+      ry.set(tiltPending.current.x * 6);
+      rx.set(-tiltPending.current.y * 6);
+    });
   };
   const onLeave = () => {
     rx.set(0);
@@ -66,7 +78,8 @@ export function CrateCard({ product, sizes = SIZES.card }: { product: Product; s
   }, [fine, reduced]);
 
   const image = cardImage(product);
-  const discClass = product.disc === 'cd' || product.disc === 'case' ? 'disc cd' : 'disc lp';
+  const isCd = product.disc === 'cd' || product.disc === 'case';
+  const discClass = isCd ? 'disc cd' : 'disc lp';
   const showDisc = product.disc !== 'none' && product.disc !== 'cassette';
 
   return (
@@ -74,20 +87,26 @@ export function CrateCard({ product, sizes = SIZES.card }: { product: Product; s
       ref={cardRef}
       className={cn('crate flex flex-col gap-3 md:gap-[18px]', sold && 'sold', peek && 'peek')}
       data-cursor="dig"
+      onMouseEnter={onTiltEnter}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
     >
       <div className="relative pr-[16%] [perspective:900px] md:pr-[18%]">
         {showDisc && (
           <div className="disc-slot" aria-hidden="true">
-            <div className={cn(discClass, 'disc-spin')} style={{ '--lbl': product.label ?? '#2B5630' } as Lbl} />
+            <div
+              className={cn(discClass, 'disc-spin', !isCd && 'has-grooves')}
+              style={{ '--lbl': product.label ?? '#2B5630' } as Lbl}
+            >
+              {!isCd && <GrooveCanvas variant="rings" />}
+            </div>
           </div>
         )}
         {product.disc === 'cassette' && <CassettePeek />}
         <motion.div
           ref={sleeveRef}
           className="relative shadow-sleeve-sm md:shadow-sleeve"
-          style={tilt ? { rotateX: srx, rotateY: sry, transformStyle: 'preserve-3d' } : undefined}
+          style={tilt ? { rotateX: srx, rotateY: sry } : undefined}
         >
           <Link to={href} tabIndex={-1} aria-hidden="true" className="block">
             <Cover

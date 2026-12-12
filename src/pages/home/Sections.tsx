@@ -1,15 +1,12 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { categories } from '../../data/categories';
 import { selectFresh, useCatalog, useProduct } from '../../lib/catalog';
 import { tx } from '../../lib/i18nText';
 import { conditionText, coverAlt, price, productNote } from '../../lib/format';
 import { cardImage, mainImage } from '../../lib/images';
 import { useMotionPrefs } from '../../lib/motion';
-import { syncScrollTrigger } from '../../lib/scroll';
 import { useAddToCart } from '../../lib/useAddToCart';
 import { useCart } from '../../store/cart';
 import { shop } from '../../config/shop';
@@ -73,30 +70,28 @@ export function Formats() {
   const navRef = useRef<HTMLElement>(null);
   const titleLines = t('formats.titleLines', { returnObjects: true }) as string[];
 
-  // Rows are pulled out of the crate one after another as you scroll (GSAP, scrubbed).
-  useLayoutEffect(() => {
-    if (reduced || !navRef.current) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const stopSync = syncScrollTrigger(ScrollTrigger.update);
-    const ctx = gsap.context(() => {
-      const rows = gsap.utils.toArray<HTMLElement>('[data-row]');
-      gsap.set(rows, { transformOrigin: '50% 100%', transformPerspective: 900 });
-      gsap.fromTo(
-        rows,
-        { rotateX: -78, y: 46, opacity: 0 },
-        {
-          rotateX: 0,
-          y: 0,
-          opacity: 1,
-          ease: 'power2.out',
-          stagger: 0.12,
-          scrollTrigger: { trigger: navRef.current, start: 'top 88%', end: 'bottom 72%', scrub: 0.5 },
-        },
-      );
-    }, navRef);
+  // Rows are pulled out of the crate one after another when the list scrolls into view
+  // (CSS transitions on transform/opacity — they run on the compositor, not per frame in JS).
+  useEffect(() => {
+    const nav = navRef.current;
+    if (reduced || !nav || !('IntersectionObserver' in window)) return;
+    if (nav.getBoundingClientRect().top < window.innerHeight * 0.88) return; // already on screen
+    nav.classList.add('rows-armed');
+    let settle = 0;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        io.disconnect();
+        nav.classList.add('rows-in');
+        settle = window.setTimeout(() => nav.classList.remove('rows-armed', 'rows-in'), 900 + categories.length * 70);
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    io.observe(nav);
     return () => {
-      stopSync();
-      ctx.revert();
+      io.disconnect();
+      window.clearTimeout(settle);
+      nav.classList.remove('rows-armed', 'rows-in');
     };
   }, [reduced]);
 
@@ -127,12 +122,12 @@ export function Formats() {
           aria-label={t('nav.formats')}
           className="flex min-w-0 flex-col border-t border-hair-14 md:flex-[999_1_620px]"
         >
-          {categories.map((c) => (
+          {categories.map((c, i) => (
             <Link
               key={c.slug}
               to={`/shop/${c.slug}`}
-              data-row
-              className="row-link relative flex items-center gap-3.5 overflow-hidden border-b border-hair-14 py-3 no-underline md:gap-6 md:py-3.5"
+              style={{ '--d': `${i * 70}ms` } as CSSProperties}
+              className="row-link crate-row relative flex items-center gap-3.5 overflow-hidden border-b border-hair-14 py-3 no-underline md:gap-6 md:py-3.5"
             >
               <span className="w-6 text-[11px] text-ash md:w-10 md:text-[13px]">{c.no}</span>
               <span className="display relative flex-1 text-[36px] font-black leading-none md:text-[64px]">

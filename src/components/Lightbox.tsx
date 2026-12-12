@@ -83,7 +83,6 @@ export function Lightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reduced ? 0.1 : 0.25 }}
-          data-lenis-prevent
         >
           <div className="flex items-center justify-between gap-4 px-5 py-4 md:px-8">
             <p className="m-0 text-[11px] uppercase tracking-e14 text-stone md:text-[12px]" aria-live="polite">

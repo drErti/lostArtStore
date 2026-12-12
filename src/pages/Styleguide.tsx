@@ -18,7 +18,7 @@ import {
   PlusIcon,
   SearchIcon,
 } from '../components/Icons';
-import { Book, Cassette, DiscCD, DiscLP, FilmCase, LogoRecord, Sheen, TickDot } from '../components/discs/Discs';
+import { Book, Cassette, DiscCD, DiscLP, FilmCase, Grooves, LogoRecord, Sheen, TickDot } from '../components/discs/Discs';
 import { Tonearm, ARM_ANGLE } from '../components/discs/Tonearm';
 import { SettingsControls } from '../components/layout/Overlays';
 import { Marquee } from './home/Marquee';
@@ -185,7 +185,7 @@ export default function Styleguide() {
             <Figure label="big disc .grooves + <Sheen>">
               <div className="relative aspect-square w-full">
                 <div className="spinner-14 absolute inset-0">
-                  <div className="grooves" />
+                  <Grooves />
                 </div>
                 <Sheen />
               </div>
@@ -296,7 +296,7 @@ export default function Styleguide() {
             <Demo
               no={2}
               name="Hero scroll scene"
-              how="GSAP ScrollTrigger: scroll = song progress. The arm moves inward, the record parallaxes, the sheen follows the mouse."
+              how="Scroll = song progress (one passive scroll listener). The arm moves inward, the record parallaxes, the sheen follows the mouse."
             >
               <Link to="/" className={`${btn} inline-flex items-center no-underline`}>
                 Open home

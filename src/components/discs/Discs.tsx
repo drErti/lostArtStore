@@ -1,11 +1,56 @@
-import type { CSSProperties, Ref } from 'react';
+import { useLayoutEffect, useRef, type CSSProperties, type Ref } from 'react';
+import { paintGrooves } from '../../lib/grooves';
 import { cn } from '../../lib/motion';
+
+/**
+ * Grooves for a disc, drawn once at this element's size and then only transformed.
+ * `rings` leaves the centre clear so a CSS label shows through.
+ */
+export function GrooveCanvas({ variant }: { variant: 'vinyl' | 'rings' }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const canvas = ref.current;
+    const parent = canvas?.parentElement;
+    if (!canvas || !parent) return;
+    let last = 0;
+    const draw = () => {
+      const size = parent.clientWidth;
+      if (size < 8 || Math.abs(size - last) < 4) return;
+      last = size;
+      paintGrooves(canvas, size, variant);
+    };
+    draw();
+    const ro = new ResizeObserver(draw);
+    ro.observe(parent);
+    return () => ro.disconnect();
+  }, [variant]);
+  return <canvas ref={ref} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden />;
+}
 
 type Lbl = CSSProperties & { '--lbl'?: string };
 
-/** The big hero/footer record: grooves + dark rings. Put the logo label on top. */
-export function Vinyl({ className, style }: { className?: string; style?: CSSProperties }) {
-  return <div className={cn('vinyl', className)} style={style} aria-hidden="true" />;
+/** The big hero/footer record: grooves + dark rings. Put the logo label on top.
+ *  `flat` drops its shadow — use it for a turning record and put <RecordShadow> underneath. */
+export function Vinyl({ className, style, flat }: { className?: string; style?: CSSProperties; flat?: boolean }) {
+  return (
+    <div className={cn('vinyl has-grooves', flat && 'flat', className)} style={style} aria-hidden="true">
+      <GrooveCanvas variant="vinyl" />
+    </div>
+  );
+}
+
+/** The still shadow under a turning record (default: the hero record's shadow). */
+export function RecordShadow({ shadow }: { shadow?: string }) {
+  return <div className="record-shadow" style={shadow ? { boxShadow: shadow } : undefined} aria-hidden="true" />;
+}
+
+/** Product-page record: coloured label in CSS, grooves in a cached bitmap. */
+export function Grooves({ lbl = '#2B5630', className }: { lbl?: string; className?: string }) {
+  return (
+    <div className={cn('grooves has-grooves', className)} style={{ '--lbl': lbl } as Lbl}>
+      <GrooveCanvas variant="rings" />
+    </div>
+  );
 }
 
 /** Record with a coloured centre label (crate cards). */
@@ -18,7 +63,11 @@ export function DiscLP({
   className?: string;
   style?: CSSProperties;
 }) {
-  return <div className={cn('disc lp', className)} style={{ ...style, '--lbl': lbl } as Lbl} aria-hidden="true" />;
+  return (
+    <div className={cn('disc lp has-grooves', className)} style={{ ...style, '--lbl': lbl } as Lbl} aria-hidden="true">
+      <GrooveCanvas variant="rings" />
+    </div>
+  );
 }
 
 /** Iridescent compact disc. */
@@ -66,8 +115,9 @@ export function LogoRecord({
 }) {
   return (
     <div className={cn('relative', className)} aria-hidden="true">
+      <RecordShadow shadow={shadow} />
       <div className={cn('absolute inset-0', spinClass)}>
-        <Vinyl style={shadow ? { boxShadow: shadow } : undefined} />
+        <Vinyl flat />
         <RecordLabel />
       </div>
     </div>

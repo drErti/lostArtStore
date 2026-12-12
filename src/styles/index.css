@@ -19,16 +19,6 @@
     /* the mockups never set line-height: keep the browser default, not preflight's 1.5 */
     line-height: normal;
   }
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
   body {
     margin: 0;
     background: #0d0c0a;
@@ -37,7 +27,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   *,
   *::before,
@@ -138,9 +128,12 @@
     pointer-events: none;
     background-image: url('/grain.png');
     background-size: 160px;
-    opacity: 0.55;
-    mix-blend-mode: overlay;
+    /* plain alpha, no mix-blend-mode: blending the whole screen every frame is what made scrolling heavy */
+    opacity: 0.32;
     z-index: 60;
+    /* Own layer so scrolling content moves under a cached tile instead of repainting it. */
+    contain: paint;
+    transform: translateZ(0);
   }
 
   /* ---- Vinyl & discs (copied from the mockup) ---- */
@@ -148,9 +141,32 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background:
-      radial-gradient(circle, transparent 0 33%, #090908 33% 34.5%, transparent 34.5% 96%, #050505 96% 100%),
-      repeating-radial-gradient(circle, #161514 0 2px, #0b0b0a 2px 3px, #1d1c1a 3px 4px);
+    /* Grooves are a bitmap (GrooveCanvas). This radial is only the ring + edge, for the
+       first frame before the canvas is ready — has-grooves drops it so it isn't painted twice. */
+    background: radial-gradient(
+      circle,
+      transparent 0 33%,
+      #090908 33% 34.5%,
+      transparent 34.5% 96%,
+      #050505 96% 100%
+    );
+    box-shadow:
+      0 0 0 1px #000,
+      0 60px 140px rgba(0, 0, 0, 0.8);
+  }
+  .vinyl.has-grooves {
+    background: none;
+  }
+  /* A turning record keeps its shadow still: the shadow sits on its own element under the disc,
+     so only the disc turns (a smaller layer, and the light doesn't swing around with it). */
+  .vinyl.flat {
+    box-shadow: none;
+  }
+  .record-shadow {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
     box-shadow:
       0 0 0 1px #000,
       0 60px 140px rgba(0, 0, 0, 0.8);
@@ -169,6 +185,7 @@
       rgba(255, 255, 255, 0.09) 204deg,
       transparent 236deg
     );
+    contain: paint;
   }
   .tick-dot {
     position: relative;
@@ -198,12 +215,21 @@
     border-radius: 50%;
   }
   .disc.lp {
-    background:
-      radial-gradient(circle, #0d0c0a 0 3%, var(--lbl, #2b5630) 3% 31%, #090908 31% 33%, transparent 33%),
-      repeating-radial-gradient(circle, #171615 0 2px, #0b0b0a 2px 3px);
+    position: relative;
+    /* Label only. Grooves sit on a child canvas (.has-grooves) so a spin is a texture rotate. */
+    background: radial-gradient(
+      circle,
+      #0d0c0a 0 3%,
+      var(--lbl, #2b5630) 3% 31%,
+      #090908 31% 33%,
+      transparent 33% 96%,
+      #050505 96% 100%
+    );
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
   }
   .disc.cd {
+    /* Hue-shift on hover stays on this layer instead of repainting the card. */
+    isolation: isolate;
     background:
       radial-gradient(
         circle,
@@ -221,6 +247,9 @@
     .disc.cd {
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
+    .crate .disc-slot:not(.cassette-slot) {
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
   }
 
   /* Product page big record: green label with a pink ring */
@@ -236,21 +265,27 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background:
-      radial-gradient(
-        circle,
-        #0d0c0a 0 2.2%,
-        var(--lbl, #2b5630) 2.2% 30%,
-        var(--pink) 30% 31%,
-        var(--lbl, #2b5630) 31% 32.5%,
-        #090908 32.5% 34%,
-        transparent 34% 96%,
-        #050505 96%
-      ),
-      repeating-radial-gradient(circle, #161514 0 2px, #0b0b0a 2px 3px, #1d1c1a 3px 4px);
+    background: radial-gradient(
+      circle,
+      #0d0c0a 0 2.2%,
+      var(--lbl, #2b5630) 2.2% 30%,
+      var(--pink) 30% 31%,
+      var(--lbl, #2b5630) 31% 32.5%,
+      #090908 32.5% 34%,
+      transparent 34% 96%,
+      #050505 96%
+    );
+  }
+  /* Shadow stays on the still disc, not on the spinning grooves. */
+  .big-disc::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
     box-shadow:
       0 0 0 1px #000,
       0 40px 100px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
   }
 
   /* ---- Crate card ---- */
@@ -264,9 +299,14 @@
     transform: translateY(-50%) rotate(0deg);
     transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+  .crate .disc-slot:not(.cassette-slot) {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+  }
   .crate .disc-slot > .disc {
     position: absolute;
     inset: 0;
+    /* The slot holds the shadow so it doesn't spin with the disc. */
+    box-shadow: none;
   }
   .crate.sold .sleeve-img,
   .sleeve-sold .sleeve-img {
@@ -347,6 +387,92 @@
 }
 .spin-on .spinner-fast {
   animation: las-spin 1.8s linear infinite;
+}
+.spin-on .spinner-4 {
+  animation: las-spin 4s linear infinite;
+}
+
+/* Loops that actually run: keep the rotate on the compositor, off the main thread. */
+.spin-on .spinner-slow,
+.spin-on .spinner-14,
+.spin-on .spinner-4,
+.spin-on .skip-spin {
+  will-change: transform;
+}
+.tick-dot {
+  contain: strict;
+  will-change: transform;
+}
+.marquee-track {
+  text-rendering: optimizeSpeed;
+  will-change: transform;
+}
+.marquee-track.is-off {
+  will-change: auto;
+}
+.marquee-track.is-off .tick-dot {
+  animation-play-state: paused;
+  will-change: auto;
+}
+.is-offscreen .spinner-slow {
+  animation-play-state: paused;
+  will-change: auto;
+}
+
+/* Header hides on scroll down (transform only, on the compositor) */
+.site-header {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.3s;
+}
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+/* Scroll-progress record fades in after the first few pixels */
+.progress-record {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.progress-record.is-shown {
+  opacity: 1;
+}
+
+/* Custom cursor: positioned with transform from JS, size/press eased in CSS */
+.cursor-dot {
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  transform: scale(0.29);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cursor-dot.is-big {
+  transform: scale(1);
+}
+.cursor-dot.is-down {
+  transform: scale(0.25);
+}
+.cursor-dot.is-big.is-down {
+  transform: scale(0.85);
+}
+
+/* Format rows pulled out of the crate when the list scrolls into view */
+.crate-row {
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.5s ease-out,
+    color 0.25s,
+    padding 0.35s;
+}
+.rows-armed .crate-row {
+  transition-delay: var(--d, 0ms);
+  opacity: 0;
+  transform: perspective(900px) translateY(46px) rotateX(-78deg);
+}
+.rows-armed.rows-in .crate-row {
+  opacity: 1;
+  transform: none;
 }
 
 .disc-spin {
@@ -477,8 +603,20 @@
 .crate.peek .cassette-slot {
   animation: tape-peek 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 1;
 }
+/* SVG reels repaint every frame while they turn, so they only turn where you're looking at them */
 .spin-on .reel {
   animation: reel-spin 2.4s linear infinite;
+  animation-play-state: paused;
+}
+.spin-on .shop-media .reel,
+.spin-on .crate.peek .reel {
+  animation-play-state: running;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spin-on .crate:hover .reel,
+  .spin-on .row-link:hover .reel {
+    animation-play-state: running;
+  }
 }
 
 /* Format row media: slides in from the right edge */
@@ -563,6 +701,7 @@ html.has-cursor select {
   }
   .spin-on .spinner,
   .spin-on .spinner-slow,
+  .spin-on .spinner-4,
   .spin-on .spinner-14,
   .spin-on .spinner-fast,
   .spin-on .skip-spin,
@@ -624,4 +763,69 @@ html.has-cursor select {
   .input[aria-invalid='true'] {
     border-color: var(--pink);
   }
+}
+
+/* ---- Home intro (CSS so it starts with the first paint and stays on the compositor) ---- */
+@keyframes record-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-7%) scale(1.07);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.record-drop {
+  animation: record-drop 0.55s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+}
+@keyframes line-rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+.line-rise {
+  animation: line-rise 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.line-rise.quick {
+  animation-duration: 0.55s;
+}
+@keyframes outline-draw {
+  from {
+    clip-path: inset(-6% 100% -6% 0%);
+  }
+  to {
+    clip-path: inset(-6% 0% -6% 0%);
+  }
+}
+.outline-draw {
+  animation: outline-draw 0.7s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.intro-fade {
+  animation: intro-fade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.cursor-pos {
+  opacity: 0;
+  transition: opacity 0.2s;
+  will-change: transform;
+}
+.cursor-pos.is-shown {
+  opacity: 1;
 }

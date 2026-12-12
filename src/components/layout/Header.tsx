@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { categories } from '../../data/categories';
 import { useCatalog } from '../../lib/catalog';
@@ -10,6 +9,7 @@ import { useUI } from '../../store/ui';
 import { MenuIcon, SearchIcon, SoundIcon } from '../Icons';
 import { CartButton, useShownCount } from './CartButton';
 import { needleDrop } from '../../lib/sound';
+import { onScroll } from '../../lib/scroll';
 import { cn } from '../../lib/motion';
 
 const navCats = categories.filter((c) => c.nav);
@@ -79,27 +79,28 @@ export function Header() {
   const setMenuOpen = useUI((s) => s.setMenuOpen);
   const flying = useUI((s) => s.flights.length > 0);
   const count = useShownCount();
-  const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const activeCat = useActiveCategory();
 
-  useMotionValueEvent(scrollY, 'change', (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 8);
-    if (y < 160) setHidden(false);
-    else if (y > prev + 4) setHidden(true);
-    else if (y < prev - 4) setHidden(false);
-  });
+  // React state only flips when the value changes, so scrolling doesn't re-render the header every frame.
+  useEffect(() => {
+    setScrolled(window.scrollY > 8);
+    return onScroll((y, dy) => {
+      setScrolled(y > 8);
+      if (y < 160) setHidden(false);
+      else if (dy > 4) setHidden(true);
+      else if (dy < -4) setHidden(false);
+    });
+  }, []);
 
   return (
-    <motion.header
+    <header
       className={cn(
-        'sticky top-0 z-40 border-b border-hair-12 transition-colors duration-300',
-        scrolled ? 'bg-night/90 backdrop-blur-md' : 'bg-transparent',
+        'site-header sticky top-0 z-40 border-b border-hair-12',
+        scrolled ? 'bg-night/95' : 'bg-transparent',
+        hidden && !flying && 'is-hidden',
       )}
-      animate={{ y: hidden && !flying ? '-100%' : '0%' }}
-      transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
     >
       <a
         href="#main"
@@ -161,6 +162,6 @@ export function Header() {
           </button>
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }

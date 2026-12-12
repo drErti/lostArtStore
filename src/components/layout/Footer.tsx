@@ -1,35 +1,68 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { shop } from '../../config/shop';
-import { useSettings } from '../../store/settings';
-import { Vinyl, RecordLabel } from '../discs/Discs';
+import { useMotionPrefs } from '../../lib/motion';
+import { Vinyl, RecordLabel, RecordShadow } from '../discs/Discs';
 import { LangSwitch } from './Header';
 import { SettingsControls } from './Overlays';
 
 const YEAR = 2026;
 
-/** Footer record: 18s per turn, spins up to 4s per turn while the footer is in view. */
+/**
+ * Footer record: 18s per turn (CSS animation), spinning up to 4s per turn while the footer is in view.
+ * Only the playback rate changes — the rotation itself stays on the compositor. Paused off screen.
+ */
 function FooterRecord({ className, shadow }: { className: string; shadow: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.4 });
-  const spin = useSettings((s) => s.spin);
-  const reduced = useReducedMotion();
-  const rotate = useMotionValue(0);
-  const speed = useRef(20); // deg/s
-  useAnimationFrame((_, delta) => {
-    if (!spin || reduced) return;
-    const target = inView ? 90 : 20;
-    speed.current += (target - speed.current) * Math.min(1, delta / 600);
-    rotate.set((rotate.get() + (speed.current * delta) / 1000) % 360);
-  });
+  const spinRef = useRef<HTMLDivElement>(null);
+  const { reduced } = useMotionPrefs();
+
+  useEffect(() => {
+    const el = ref.current;
+    const spinEl = spinRef.current;
+    if (reduced || !el || !spinEl || !('IntersectionObserver' in window)) return;
+    let raf = 0;
+    let rate = 1;
+    let target = 1;
+    const ramp = () => {
+      const anim = spinEl.getAnimations?.()[0];
+      if (!anim) {
+        raf = 0; // Spin setting is off
+        return;
+      }
+      rate += (target - rate) * 0.08;
+      if (Math.abs(target - rate) < 0.02) rate = target;
+      anim.updatePlaybackRate(rate);
+      raf = rate === target ? 0 : requestAnimationFrame(ramp);
+    };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const anim = spinEl.getAnimations?.()[0];
+        if (!entry?.isIntersecting) {
+          anim?.pause();
+          return;
+        }
+        anim?.play();
+        target = entry.intersectionRatio >= 0.4 ? 4.5 : 1;
+        if (!raf) raf = requestAnimationFrame(ramp);
+      },
+      { threshold: [0, 0.4] },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [reduced]);
+
   return (
     <div ref={ref} className={className} aria-hidden="true">
-      <motion.div className="absolute inset-0" style={{ rotate }}>
-        <Vinyl style={{ boxShadow: shadow }} />
+      <RecordShadow shadow={shadow} />
+      <div ref={spinRef} className="spinner-slow absolute inset-0">
+        <Vinyl flat />
         <RecordLabel />
-      </motion.div>
+      </div>
     </div>
   );
 }

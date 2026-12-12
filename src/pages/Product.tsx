@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -19,11 +19,9 @@ import { CrateCard } from '../components/CrateCard';
 import { SoldStamp } from '../components/SoldStamp';
 import { Lightbox, type LightboxSlide } from '../components/Lightbox';
 import { ArrowIcon, InstagramIcon } from '../components/Icons';
-import { Sheen, Cassette } from '../components/discs/Discs';
+import { Sheen, Cassette, Grooves } from '../components/discs/Discs';
 import { FooterCompact } from '../components/layout/Footer';
 import NotFound from './NotFound';
-
-type Lbl = CSSProperties & { '--lbl'?: string };
 
 const defaultViews = (p: ProductT): PhotoView[] =>
   p.views ?? (p.condition === 'sealed' ? ['back', 'spine', 'seal'] : ['back', 'spine', 'label']);
@@ -356,7 +354,7 @@ function BigDisc({ product }: { product: ProductT }) {
         {cd ? (
           <div className="disc cd absolute inset-0 rounded-full" />
         ) : (
-          <div className="grooves" style={{ '--lbl': product.label ?? '#2B5630' } as Lbl} />
+          <Grooves lbl={product.label ?? '#2B5630'} />
         )}
       </div>
       <Sheen />

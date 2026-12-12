@@ -1,110 +1,101 @@
-import { useEffect, type ReactNode } from 'react';
-import { animate, motion, useMotionValue, usePresence, useReducedMotion, useTransform } from 'framer-motion';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { usePresence } from 'framer-motion';
+import { GrooveCanvas } from '../discs/Discs';
+import { useMotionPrefs } from '../../lib/motion';
 
-const POINTS = 56;
-const COVER_MS = 0.28;
-const OPEN_MS = 0.3;
+const COVER_MS = 280;
+const OPEN_MS = 320;
+/** Layout size of the wipe record. It scales up to cover the screen, so the bitmap stays small. */
+const DISC = 880;
 
-const circle = (cx: number, cy: number, r: number) => {
-  const out: string[] = [];
-  for (let i = 0; i < POINTS; i++) {
-    const a = (i / POINTS) * Math.PI * 2;
-    out.push(`${(cx + Math.cos(a) * r).toFixed(1)}px ${(cy + Math.sin(a) * r).toFixed(1)}px`);
-  }
-  return out.join(',');
-};
+const coverScale = (size: number) =>
+  Math.max(1, Math.hypot(window.innerWidth, window.innerHeight) / Math.max(1, size));
 
 /**
- * Page transition: a black record grows from the centre of the screen (clip-path circle),
- * covers the page, then its spindle hole opens onto the new page (evenodd clip-path ring).
- * Total ≤ 600ms. Reduced motion: a short fade.
+ * Page transition: a black record grows from the centre of the screen and covers the page,
+ * then on the new page it spins on and fades away. Web Animations on transform/opacity only,
+ * so it stays smooth even while the new page is being built. Reduced motion: a short fade.
  */
 function RecordWipe({ skipEnter }: { skipEnter: boolean }) {
   const [isPresent, safeToRemove] = usePresence();
-  const reduced = useReducedMotion() ?? false;
-  // outer: radius of the record (0 → max) · hole: radius of the spindle hole (0 → max)
-  const outer = useMotionValue(skipEnter ? 0 : 1);
-  const hole = useMotionValue(0);
-  const fade = useMotionValue(reduced && !skipEnter ? 1 : 0);
-  const rotate = useMotionValue(0);
+  const { reduced } = useMotionPrefs();
+  const veilRef = useRef<HTMLDivElement>(null);
+  const discRef = useRef<HTMLDivElement>(null);
+  // The first page doesn't need a record sitting on top of it. Mount one only for a real transition.
+  const active = !skipEnter || !isPresent;
 
-  const clipPath = useTransform([outer, hole], ([o, h]) => {
-    if (typeof window === 'undefined') return 'none';
-    const w = window.innerWidth;
-    const hgt = window.innerHeight;
-    const max = Math.hypot(w, hgt) / 2 + 4;
-    const cx = w / 2;
-    const cy = hgt / 2;
-    const ro = (o as number) * max;
-    const rh = (h as number) * max;
-    if (ro <= 0.5) return `circle(0px at ${cx}px ${cy}px)`;
-    if (rh <= 0.5) return `circle(${ro}px at ${cx}px ${cy}px)`;
-    return `polygon(evenodd, ${circle(cx, cy, ro)}, ${circle(cx, cy, rh)})`;
-  });
-
-  // Entering a new page: the hole opens.
-  useEffect(() => {
-    if (skipEnter) return;
-    if (reduced) {
-      const a = animate(fade, 0, { duration: 0.18 });
-      return () => a.stop();
-    }
-    const a = animate(hole, 1, { duration: OPEN_MS, ease: [0.5, 0, 0.2, 1] });
-    const r = animate(rotate, 50, { duration: OPEN_MS, ease: 'easeOut' });
-    return () => {
-      a.stop();
-      r.stop();
-    };
-  }, [skipEnter, reduced, fade, hole, rotate]);
+  // Entering a new page: the record that covered it spins away.
+  useLayoutEffect(() => {
+    if (skipEnter || !active) return;
+    const el = reduced ? veilRef.current : discRef.current;
+    if (!el?.animate) return;
+    const cover = coverScale(el.offsetWidth || DISC);
+    const a = reduced
+      ? el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' })
+      : el.animate(
+          [
+            { transform: `scale(${cover}) rotate(0deg)`, opacity: 1 },
+            { transform: `scale(${(cover * 1.12).toFixed(3)}) rotate(50deg)`, opacity: 0 },
+          ],
+          { duration: OPEN_MS, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' },
+        );
+    return () => a.cancel();
+  }, [active, reduced, skipEnter]);
 
   // Leaving: the record grows and covers the page, then the route swaps.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isPresent) return;
-    if (reduced) {
-      fade.set(0);
-      outer.set(1);
-      hole.set(0);
-      const a = animate(fade, 1, { duration: 0.14, onComplete: () => safeToRemove?.() });
-      return () => a.stop();
+    const el = reduced ? veilRef.current : discRef.current;
+    if (!el?.animate) {
+      safeToRemove?.();
+      return;
     }
-    hole.set(0);
-    outer.set(0);
-    rotate.set(-60);
-    const a = animate(outer, 1, { duration: COVER_MS, ease: [0.6, 0, 0.4, 1], onComplete: () => safeToRemove?.() });
-    const r = animate(rotate, 0, { duration: COVER_MS, ease: 'easeOut' });
+    el.getAnimations().forEach((a) => a.cancel());
+    const a = reduced
+      ? el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, fill: 'forwards' })
+      : el.animate(
+          [
+            { transform: 'scale(0) rotate(-60deg)', opacity: 1 },
+            { transform: `scale(${coverScale(el.offsetWidth || DISC)}) rotate(0deg)`, opacity: 1 },
+          ],
+          { duration: COVER_MS, easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards' },
+        );
+    a.onfinish = () => safeToRemove?.();
     return () => {
-      a.stop();
-      r.stop();
+      a.onfinish = null;
     };
-  }, [isPresent, reduced, safeToRemove, outer, hole, fade, rotate]);
+  }, [isPresent, reduced, safeToRemove]);
 
+  if (reduced) {
+    return (
+      <div
+        ref={veilRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[95] bg-night"
+        style={{ opacity: skipEnter ? 0 : 1 }}
+      />
+    );
+  }
+  if (!active) return null;
   return (
-    <motion.div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[95]"
-      style={reduced ? { opacity: fade, background: '#0D0C0A' } : { clipPath, WebkitClipPath: clipPath }}
-    >
-      {!reduced && (
-        <motion.div
-          className="absolute left-1/2 top-1/2 h-[150vmax] w-[150vmax]"
-          style={{ x: '-50%', y: '-50%', rotate }}
-        >
-          <div
-            className="absolute inset-0 rounded-full"
-            style={{
-              background:
-                'radial-gradient(circle, #0D0C0A 0 0.4%, #3BB34E 0.4% 0.6%, transparent 0.6% 9.4%, #090908 9.4% 10%, transparent 10% 96%), repeating-radial-gradient(circle, #161514 0 2px, #0b0b0a 2px 3px, #1d1c1a 3px 4px)',
-            }}
-          />
-          <img
-            src="/logo.svg"
-            alt=""
-            className="absolute left-1/2 top-1/2 h-[18.4%] w-[18.4%] -translate-x-1/2 -translate-y-1/2 rounded-full"
-          />
-          <span className="absolute left-1/2 top-1/2 h-[0.8%] w-[0.8%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0D0C0A] shadow-[0_0_0_2px_#CFC8BA]" />
-        </motion.div>
-      )}
-    </motion.div>
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[95] overflow-hidden">
+      <div
+        ref={discRef}
+        className="absolute left-1/2 top-1/2 rounded-full"
+        style={{ width: DISC, height: DISC, marginLeft: -DISC / 2, marginTop: -DISC / 2 }}
+      >
+        <div className="vinyl has-grooves absolute inset-0 overflow-hidden rounded-full">
+          <GrooveCanvas variant="vinyl" />
+        </div>
+        <span className="absolute left-[40.6%] top-[40.6%] h-[18.8%] w-[18.8%] rounded-full bg-[#2B5630]" />
+        <img
+          src="/logo.svg"
+          alt=""
+          className="absolute left-1/2 top-1/2 h-[18.4%] w-[18.4%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        />
+        <span className="absolute left-1/2 top-1/2 h-[0.8%] w-[0.8%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0D0C0A] shadow-[0_0_0_2px_#CFC8BA]" />
+      </div>
+    </div>
   );
 }
 

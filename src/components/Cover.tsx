@@ -92,7 +92,7 @@ export function Cover({
       />
       {ringWear && (
         <span
-          className="pointer-events-none absolute inset-0 mix-blend-screen"
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
               'radial-gradient(circle at 50% 50%, transparent 0 38%, rgba(255,255,255,.05) 39% 41%, transparent 42% 100%)',

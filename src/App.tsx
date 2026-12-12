@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Header } from './components/layout/Header';
-import { SmoothScroll } from './components/layout/SmoothScroll';
 import { PageShell } from './components/layout/PageTransition';
 import { Cursor, FlyToCart, Grain, ScrollProgress } from './components/layout/Effects';
 import { CartDrawer, MobileMenu, NotifyDialog, SearchOverlay, Toasts } from './components/layout/Overlays';
@@ -72,7 +71,6 @@ function PrefetchRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
-      <SmoothScroll />
       <PrefetchRoutes />
       <div className="relative min-h-screen overflow-x-clip">
         <Header />

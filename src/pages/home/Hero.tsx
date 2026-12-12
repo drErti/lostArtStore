@@ -1,24 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  animate,
-  motion,
-  useAnimationFrame,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from 'framer-motion';
+import { animate, useMotionValue, useTransform } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import type { HeadlineSegment } from '../../i18n';
-import { Vinyl, RecordLabel, Sheen } from '../../components/discs/Discs';
+import { Vinyl, RecordLabel, RecordShadow, Sheen } from '../../components/discs/Discs';
 import { Tonearm, ARM_ANGLE } from '../../components/discs/Tonearm';
 import { ArrowIcon } from '../../components/Icons';
 import { useFinePointer, useMotionPrefs, cn } from '../../lib/motion';
 import { crackle, needleDrop } from '../../lib/sound';
-import { scrollToId, syncScrollTrigger } from '../../lib/scroll';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { onScroll, scrollToId } from '../../lib/scroll';
 
 const SEEN_KEY = 'las-intro-seen';
 const introSeen = () => {
@@ -36,26 +26,20 @@ const markIntroSeen = () => {
   }
 };
 
-const EASE = [0.2, 0.8, 0.2, 1] as const;
-const NORMAL_SPEED = 360 / 18; // mockup: 18s per turn
+/** Intro animations are CSS keyframes (index.css): they start with the first paint and run on the compositor. */
+const animDelay = (s: number): CSSProperties => ({ animationDelay: `${s.toFixed(2)}s` });
 
 export function Hero() {
   const { t } = useTranslation();
-  const { reduced, spin } = useMotionPrefs();
+  const { reduced } = useMotionPrefs();
   const fine = useFinePointer();
   const [fullIntro] = useState(() => !reduced && !introSeen());
   const sectionRef = useRef<HTMLElement>(null);
   const recordRef = useRef<HTMLDivElement>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
+  const sheenRef = useRef<HTMLDivElement>(null);
 
-  // --- record spin (JS so the intro can spin it up from standstill) ---
-  const rotation = useMotionValue(0);
-  const speed = useRef(fullIntro ? 0 : NORMAL_SPEED);
-  const targetSpeed = useRef(fullIntro ? 0 : NORMAL_SPEED);
-  useAnimationFrame((_, delta) => {
-    if (!spin) return;
-    speed.current += (targetSpeed.current - speed.current) * Math.min(1, delta / 700);
-    rotation.set((rotation.get() + (speed.current * delta) / 1000) % 360);
-  });
+  // The record spins with a CSS animation (.spinner-slow, 18s per turn, gated by the Spin setting).
 
   // --- tonearm: intro angle + scroll angle ---
   const introAngle = useMotionValue<number>(reduced ? ARM_ANGLE.mockup : fullIntro ? ARM_ANGLE.rest : ARM_ANGLE.leadIn);
@@ -65,7 +49,7 @@ export function Hero() {
   const armTransform = useTransform(armAngle, (a) => `rotate(${a}deg)`);
   const shadowOpacity = useTransform(lift, (l) => 0.4 * l);
   const shadowTransform = useTransform(lift, (l) => `translate(${1.8 * l}px, ${2.6 * l}px)`);
-  const armRef = useRef<SVGGElement>(null);
+  const armRef = useRef<HTMLDivElement>(null);
   const shadowRef = useRef<SVGGElement>(null);
   useEffect(() => {
     const unsubs = [
@@ -77,80 +61,139 @@ export function Hero() {
     return () => unsubs.forEach((u) => u());
   }, [armTransform, shadowOpacity, shadowTransform]);
 
-  // --- record drop + parallax ---
-  const dropY = useMotionValue(fullIntro ? -7 : 0); // %
-  const dropScale = useMotionValue(fullIntro ? 1.07 : 1);
-  const dropOpacity = useMotionValue(fullIntro ? 0 : 1);
-  const parallax = useMotionValue(0); // px
-  const platterY = useTransform([dropY, parallax], ([d, p]) => `calc(${d as number}% + ${p as number}px)`);
-
-  // --- intro timeline ---
+  // --- intro: the arm swings in and the needle drops (the record drop itself is CSS: .record-drop) ---
   useEffect(() => {
     if (!fullIntro) return;
     markIntroSeen();
     const anims = [
-      animate(dropOpacity, 1, { duration: 0.25 }),
-      animate(dropY, 0, { duration: 0.55, ease: [0.3, 1.35, 0.5, 1] }),
-      animate(dropScale, 1, { duration: 0.55, ease: [0.3, 1.35, 0.5, 1] }),
       animate(introAngle, ARM_ANGLE.leadIn, { delay: 0.55, duration: 0.65, ease: [0.4, 0, 0.2, 1] }),
       animate(lift, 0, { delay: 1.2, duration: 0.28, ease: 'easeIn' }),
     ];
-    const spinUp = window.setTimeout(() => (targetSpeed.current = NORMAL_SPEED), 450);
     const drop = window.setTimeout(needleDrop, 1450);
     return () => {
       anims.forEach((a) => a.stop());
-      window.clearTimeout(spinUp);
       window.clearTimeout(drop);
     };
-  }, [fullIntro, dropOpacity, dropY, dropScale, introAngle, lift]);
+  }, [fullIntro, introAngle, lift]);
 
-  // --- GSAP ScrollTrigger: scroll progress = song progress ---
+  // --- scroll through the hero = song progress: the arm tracks inward, the record drifts down ---
   useEffect(() => {
-    if (reduced || !sectionRef.current) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const stopLenisSync = syncScrollTrigger(ScrollTrigger.update);
-    const state = { p: 0 };
-    const tween = gsap.to(state, {
-      p: 1,
-      ease: 'none',
-      scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: 'bottom top', scrub: 0.6 },
-      onUpdate: () => {
-        scrollAngle.set(state.p * (ARM_ANGLE.runOut - ARM_ANGLE.leadIn));
-        parallax.set(state.p * 90);
-      },
-    });
-    return () => {
-      stopLenisSync();
-      tween.scrollTrigger?.kill();
-      tween.kill();
+    const section = sectionRef.current;
+    if (reduced || !section) return;
+    let top = 0;
+    let height = 1;
+    let target = 0;
+    let current = 0;
+    let raf = 0;
+    const measure = () => {
+      const r = section.getBoundingClientRect();
+      top = r.top + window.scrollY;
+      height = Math.max(1, r.height);
     };
-  }, [reduced, scrollAngle, parallax]);
+    const progress = (y: number) => Math.min(1, Math.max(0, (y - top) / height));
+    const apply = (p: number) => {
+      scrollAngle.set(p * (ARM_ANGLE.runOut - ARM_ANGLE.leadIn));
+      if (parallaxRef.current) parallaxRef.current.style.transform = `translate3d(0, ${(p * 90).toFixed(1)}px, 0)`;
+    };
+    // a short ease toward the scroll position (like a scrubbed timeline), then the loop stops
+    const step = () => {
+      current += (target - current) * 0.16;
+      if (Math.abs(target - current) < 0.0005) current = target;
+      apply(current);
+      raf = current === target ? 0 : requestAnimationFrame(step);
+    };
+    measure();
+    current = target = progress(window.scrollY);
+    apply(current);
+    const off = onScroll((y) => {
+      const next = progress(y);
+      if (next === target) return;
+      target = next;
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    window.addEventListener('resize', measure);
+    return () => {
+      off();
+      window.removeEventListener('resize', measure);
+      cancelAnimationFrame(raf);
+    };
+  }, [reduced, scrollAngle]);
 
-  // --- sheen follows the mouse like light on real vinyl ---
-  const sheenTarget = useMotionValue(0);
-  const sheenRotate = useSpring(sheenTarget, { stiffness: 60, damping: 18 });
+  // Pause the hero spin once the record has left the screen (it was turning the whole time you scrolled).
+  useEffect(() => {
+    const el = recordRef.current;
+    if (reduced || !el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      ([entry]) => el.classList.toggle('is-offscreen', !entry?.isIntersecting),
+      { rootMargin: '120px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [reduced]);
+
+  // Sheen follows the mouse. A tiny spring writes `transform` directly — no motion component
+  // keeping a full-size layer promoted after the pointer has stopped.
   useEffect(() => {
     if (!fine || reduced) return;
-    const onMove = (e: PointerEvent) => {
+    let cx = 0;
+    let cy = 0;
+    let bottom = 0;
+    let measuredAt = -Infinity;
+    let target = 0;
+    let current = 0;
+    let vel = 0;
+    let raf = 0;
+    const measure = () => {
       const r = recordRef.current?.getBoundingClientRect();
       if (!r) return;
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
+      cx = r.left + r.width / 2 + window.scrollX;
+      cy = r.top + r.height / 2 + window.scrollY;
+      bottom = r.bottom + window.scrollY;
+      measuredAt = performance.now();
+    };
+    const apply = () => {
+      const el = sheenRef.current;
+      if (el) el.style.transform = `rotate(${current.toFixed(2)}deg)`;
+    };
+    const step = () => {
+      const accel = -60 * (current - target) - 18 * vel;
+      vel += accel / 60;
+      current += vel / 60;
+      if (Math.abs(current - target) < 0.08 && Math.abs(vel) < 0.08) {
+        current = target;
+        vel = 0;
+        raf = 0;
+        sheenRef.current?.style.setProperty('will-change', 'auto');
+      } else raf = requestAnimationFrame(step);
+      apply();
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      if (performance.now() - measuredAt > 1000) measure();
+      if (window.scrollY > bottom) return;
+      const dx = e.clientX - (cx - window.scrollX);
+      const dy = e.clientY - (cy - window.scrollY);
       const fromTop = (Math.atan2(dx, -dy) * 180) / Math.PI;
-      // the brightest streak of .sheen sits at ~222° — turn it toward the pointer
       let next = fromTop - 222;
-      const cur = sheenTarget.get();
-      while (next - cur > 180) next -= 360;
-      while (next - cur < -180) next += 360;
-      sheenTarget.set(next);
+      while (next - current > 180) next -= 360;
+      while (next - current < -180) next += 360;
+      target = next;
+      if (!raf) {
+        sheenRef.current?.style.setProperty('will-change', 'transform');
+        raf = requestAnimationFrame(step);
+      }
     };
     window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
-  }, [fine, reduced, sheenTarget]);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, [fine, reduced]);
 
   const lines = t('hero.lines', { returnObjects: true }) as HeadlineSegment[][];
   const strip = t('hero.strip', { returnObjects: true }) as string[];
-  const textDelay = fullIntro ? 0.25 : 0.05;
+  const textDelay = fullIntro ? 0.2 : 0;
+  const anim = !reduced;
 
   return (
     <section id="top" ref={sectionRef} className="relative" aria-labelledby="hero-title">
@@ -162,15 +205,16 @@ export function Hero() {
       />
       <div className="relative mx-auto flex max-w-page flex-col md:grid md:grid-cols-[repeat(auto-fit,minmax(min(560px,100%),1fr))] md:items-center md:gap-10 md:px-16 md:pt-[72px]">
         <div className="relative z-[3] flex flex-col gap-5 px-5 pt-9 md:gap-7 md:px-0 md:pt-0">
-          <motion.p
-            className="m-0 flex items-center gap-2.5 text-[11px] uppercase tracking-e20 text-stone md:gap-3 md:text-[13px]"
-            initial={reduced ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: textDelay, ease: EASE }}
+          <p
+            className={cn(
+              'm-0 flex items-center gap-2.5 text-[11px] uppercase tracking-e20 text-stone md:gap-3 md:text-[13px]',
+              anim && 'intro-fade',
+            )}
+            style={animDelay(textDelay)}
           >
             <span className="h-2 w-2 flex-none rounded-full bg-green md:h-2.5 md:w-2.5" />
             {t('hero.eyebrow')}
-          </motion.p>
+          </p>
 
           <h1
             id="hero-title"
@@ -182,27 +226,29 @@ export function Hero() {
                 key={i}
                 line={line}
                 index={i}
-                delay={textDelay + 0.08}
+                delay={textDelay + 0.05}
                 reduced={reduced}
                 quick={!fullIntro}
               />
             ))}
           </h1>
 
-          <motion.p
-            className="m-0 max-w-[480px] text-[14px] leading-[1.6] text-sand [text-wrap:pretty] md:text-[16px]"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: textDelay + 0.55, ease: EASE }}
+          <p
+            className={cn(
+              'm-0 max-w-[480px] text-[14px] leading-[1.6] text-sand [text-wrap:pretty] md:text-[16px]',
+              anim && 'intro-fade',
+            )}
+            style={animDelay(textDelay + 0.3)}
           >
             {t('hero.body')}
-          </motion.p>
+          </p>
 
-          <motion.div
-            className="mt-1 flex flex-col gap-4 md:mt-0 md:flex-row md:flex-wrap md:items-center md:gap-7"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: textDelay + 0.65, ease: EASE }}
+          <div
+            className={cn(
+              'mt-1 flex flex-col gap-4 md:mt-0 md:flex-row md:flex-wrap md:items-center md:gap-7',
+              anim && 'intro-fade',
+            )}
+            style={animDelay(textDelay + 0.4)}
           >
             <Link
               to="/shop"
@@ -222,7 +268,7 @@ export function Hero() {
             >
               {t('hero.secondary')}
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* platter */}
@@ -231,42 +277,38 @@ export function Hero() {
           className="relative ml-10 mt-10 h-[420px] w-[420px] flex-none md:m-0 md:mr-[-18%] md:h-auto md:w-[118%] md:max-w-[780px] md:justify-self-start md:aspect-square"
           onMouseEnter={() => crackle(0.9)}
         >
-          <motion.div className="absolute inset-0" style={{ y: platterY, scale: dropScale, opacity: dropOpacity }}>
-            <motion.div className="absolute inset-0" style={{ rotate: rotation }}>
-              <Vinyl />
-              <RecordLabel />
-            </motion.div>
-            <SheenLayer rotate={sheenRotate} />
-          </motion.div>
+          <div ref={parallaxRef} className="absolute inset-0">
+            <div className={cn('absolute inset-0', fullIntro && 'record-drop')}>
+              <RecordShadow />
+              <div className="spinner-slow absolute inset-0">
+                <Vinyl flat />
+                <RecordLabel />
+              </div>
+              <Sheen sheenRef={sheenRef} className="absolute inset-0" />
+            </div>
+          </div>
           <Tonearm armRef={armRef} shadowRef={shadowRef} angle={introAngle.get()} lift={lift.get()} />
         </div>
       </div>
 
       <div className="mx-auto max-w-page md:px-16">
-        <motion.ul
-          className="relative z-[3] mx-5 mb-0 mt-7 flex list-none flex-col gap-2 border-t border-hair-14 px-0 py-[18px] text-[11px] uppercase tracking-e14 text-stone md:mx-0 md:mt-14 md:flex-row md:flex-wrap md:gap-x-12 md:gap-y-3 md:py-[22px] md:text-[12px] md:tracking-e16"
-          initial={reduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: textDelay + 0.8 }}
+        <ul
+          className={cn(
+            'relative z-[3] mx-5 mb-0 mt-7 flex list-none flex-col gap-2 border-t border-hair-14 px-0 py-[18px] text-[11px] uppercase tracking-e14 text-stone md:mx-0 md:mt-14 md:flex-row md:flex-wrap md:gap-x-12 md:gap-y-3 md:py-[22px] md:text-[12px] md:tracking-e16',
+            anim && 'intro-fade',
+          )}
+          style={animDelay(textDelay + 0.55)}
         >
           {strip.map((s) => (
             <li key={s}>{s}</li>
           ))}
-        </motion.ul>
+        </ul>
       </div>
     </section>
   );
 }
 
-function SheenLayer({ rotate }: { rotate: MotionValue<number> }) {
-  return (
-    <motion.div className="absolute inset-0" style={{ rotate }}>
-      <Sheen />
-    </motion.div>
-  );
-}
-
-/** One H1 line rising out of its mask; outlined words then “draw” their stroke left → right. */
+/** One H1 line rising out of its mask; outlined words then “draw” their stroke left → right (CSS keyframes). */
 function HeadlineLine({
   line,
   index,
@@ -280,34 +322,26 @@ function HeadlineLine({
   reduced: boolean;
   quick: boolean;
 }) {
-  const stagger = quick ? 0.06 : 0.09;
-  const d = delay + index * stagger;
+  const d = delay + index * (quick ? 0.06 : 0.09);
   return (
     <span className="-my-[0.05em] block overflow-hidden py-[0.05em]">
-      <motion.span
-        className="block"
-        initial={reduced ? false : { y: '108%' }}
-        animate={{ y: '0%' }}
-        transition={{ duration: quick ? 0.55 : 0.75, delay: d, ease: [0.2, 0.9, 0.25, 1] }}
-      >
+      <span className={cn('block', !reduced && 'line-rise', quick && 'quick')} style={animDelay(d)}>
         {line.map((seg, j) =>
           seg.o ? (
-            <motion.span
+            <span
               key={j}
-              className="outline-word inline-block"
-              initial={reduced ? false : { clipPath: 'inset(-6% 100% -6% 0%)' }}
-              animate={{ clipPath: 'inset(-6% 0% -6% 0%)' }}
-              transition={{ duration: 0.7, delay: d + (quick ? 0.25 : 0.4), ease: [0.6, 0, 0.3, 1] }}
+              className={cn('outline-word inline-block', !reduced && 'outline-draw')}
+              style={animDelay(d + (quick ? 0.25 : 0.4))}
             >
               {seg.t}
-            </motion.span>
+            </span>
           ) : (
             <span key={j} className={cn(seg.p && 'text-pink')}>
               {seg.t}
             </span>
           ),
         )}
-      </motion.span>
+      </span>
     </span>
   );
 }

@@ -3,7 +3,7 @@
 Dyqan online për pllaka, CD, kaseta, filma dhe elektronikë — Kosovë.
 Online record & film store — Kosovo.
 
-React 18 · TypeScript (strict) · Vite · React Router 6 · Tailwind · Framer Motion · GSAP ScrollTrigger · Lenis · Zustand · react-i18next · sharp
+React 18 · TypeScript (strict) · Vite · React Router 6 · Tailwind · Framer Motion · Zustand · react-i18next · sharp
 
 - [Shqip](#shqip)
 - [English](#english)
@@ -171,4 +171,4 @@ scripts/                 fetch-covers, process-images, make-icons, sitemap, serv
 design-reference/        the mockup boards this build follows
 ```
 
-Motion respects `prefers-reduced-motion` (no smooth scroll, no spinning, fades instead of wipes) and the Spin setting.
+Motion respects `prefers-reduced-motion` (no spinning, fades instead of wipes) and the Spin setting. Scrolling is native; looping animations are CSS / Web Animations on transform and opacity, so they run on the compositor.

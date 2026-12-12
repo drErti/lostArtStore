@@ -1,9 +1,9 @@
-import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CONDITIONS } from '../lib/filters';
 import { conditionLabels } from '../lib/format';
 import { tx } from '../lib/i18nText';
 import { useSeo } from '../lib/seo';
+import { DiscLP } from '../components/discs/Discs';
 import { Footer } from '../components/layout/Footer';
 import { PageHead } from '../components/PageHead';
 import type { Condition } from '../data/products';
@@ -16,14 +16,10 @@ function GradeRecord({ grade }: { grade: Condition }) {
   return (
     <div className="relative aspect-square w-[88px] flex-none md:w-[120px]" aria-hidden="true">
       <div className="spinner-slow absolute inset-0">
-        <div
-          className="disc lp absolute inset-0 rounded-full"
-          style={
-            {
-              '--lbl': grade === 'sealed' ? 'var(--pink)' : '#2B5630',
-              filter: `saturate(${1 - wear * 0.08})`,
-            } as CSSProperties
-          }
+        <DiscLP
+          lbl={grade === 'sealed' ? 'var(--pink)' : '#2B5630'}
+          className="absolute inset-0 rounded-full"
+          style={{ filter: `saturate(${1 - wear * 0.08})` }}
         />
         <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
           {Array.from({ length: wear }, (_, i) => {

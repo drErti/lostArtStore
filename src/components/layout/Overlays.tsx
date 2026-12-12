@@ -14,6 +14,7 @@ import { useNotify } from '../../store/notify';
 import { ACCENTS, useSettings } from '../../store/settings';
 import { useUI } from '../../store/ui';
 import { Cover, SIZES } from '../Cover';
+import { Vinyl } from '../discs/Discs';
 import { ArrowIcon, CloseIcon, SearchIcon } from '../Icons';
 import { LangSwitch, SoundToggle } from './Header';
 import { cn } from '../../lib/motion';
@@ -57,7 +58,6 @@ export function CartDrawer() {
             animate={reduced ? { opacity: 1 } : { x: 0 }}
             exit={reduced ? { opacity: 0 } : { x: '100%' }}
             transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-            data-lenis-prevent
           >
             <div className="flex items-center justify-between border-b border-hair-12 px-6 py-5">
               <h2 id="cart-title" className="display m-0 text-[36px] font-black leading-none">
@@ -71,9 +71,12 @@ export function CartDrawer() {
               <div className="flex flex-1 flex-col items-start justify-center gap-6 px-6">
                 <div className="relative h-28 w-28" aria-hidden="true">
                   <div
-                    className="vinyl spinner-slow"
+                    className="absolute inset-0 rounded-full"
                     style={{ boxShadow: '0 0 0 1px #000, 0 20px 50px rgba(0,0,0,.8)' }}
                   />
+                  <div className="spinner-slow absolute inset-0">
+                    <Vinyl flat />
+                  </div>
                   <img
                     src="/logo.svg"
                     alt=""
@@ -91,7 +94,7 @@ export function CartDrawer() {
               </div>
             ) : (
               <>
-                <ul className="m-0 flex-1 list-none overflow-y-auto p-0" data-lenis-prevent>
+                <ul className="m-0 flex-1 list-none overflow-y-auto p-0">
                   {items.map((p) => (
                     <li key={p.slug} className="flex items-center gap-4 border-b border-hair-12 px-6 py-4">
                       <Link
@@ -225,7 +228,6 @@ export function MobileMenu() {
           animate={reduced ? { opacity: 1 } : { clipPath: 'circle(150% at 100% 0%)' }}
           exit={reduced ? { opacity: 0 } : { clipPath: 'circle(0% at 100% 0%)' }}
           transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
-          data-lenis-prevent
         >
           <div className="flex items-center justify-between border-b border-hair-12 px-5 py-3.5 md:px-16 md:py-[18px]">
             <Link to="/" onClick={close} className="flex items-center gap-2.5 text-cream no-underline">
@@ -337,7 +339,6 @@ export function SearchOverlay() {
             animate={{ y: 0 }}
             exit={{ y: '-100%' }}
             transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
-            data-lenis-prevent
           >
             <form onSubmit={submit} className="mx-auto flex max-w-page items-center gap-4 px-5 py-5 md:px-16 md:py-7">
               <SearchIcon size={22} className="flex-none text-stone" />

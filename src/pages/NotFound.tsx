@@ -4,7 +4,7 @@ import { useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useSeo } from '../lib/seo';
 import { crackle } from '../lib/sound';
-import { Vinyl, RecordLabel, Sheen } from '../components/discs/Discs';
+import { Vinyl, RecordLabel, RecordShadow, Sheen } from '../components/discs/Discs';
 import { Tonearm } from '../components/discs/Tonearm';
 import { ArrowIcon } from '../components/Icons';
 import { FooterCompact } from '../components/layout/Footer';
@@ -70,8 +70,9 @@ export default function NotFound() {
             onMouseEnter={() => crackle(1.2)}
             aria-hidden="true"
           >
+            <RecordShadow shadow="0 0 0 1px #000, 0 40px 100px rgba(0,0,0,.8)" />
             <div className="skip-spin absolute inset-0">
-              <Vinyl style={{ boxShadow: '0 0 0 1px #000, 0 40px 100px rgba(0,0,0,.8)' }} />
+              <Vinyl flat />
               <RecordLabel />
               {/* the scratch */}
               <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">

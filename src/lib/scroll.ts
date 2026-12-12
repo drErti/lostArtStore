@@ -1,30 +1,37 @@
-import type Lenis from 'lenis';
+/**
+ * Native scrolling only (no scroll-jacking) — the browser scrolls on its own thread, which is
+ * what keeps the page smooth on phones. Everything that reacts to scroll subscribes here:
+ * one passive listener, batched to at most one callback per frame.
+ */
 
-/** Shared Lenis instance (null when smooth scroll is off, e.g. reduced motion). */
-let lenis: Lenis | null = null;
-const listeners = new Set<(l: Lenis | null) => void>();
+type ScrollFn = (y: number, dy: number) => void;
+const subs = new Set<ScrollFn>();
+let lastY = 0;
+let queued = false;
 
-export const getLenis = () => lenis;
-export function setLenis(l: Lenis | null) {
-  lenis = l;
-  listeners.forEach((fn) => fn(l));
+function flush() {
+  queued = false;
+  const y = window.scrollY;
+  const dy = y - lastY;
+  lastY = y;
+  subs.forEach((fn) => fn(y, dy));
 }
-export function onLenis(fn: (l: Lenis | null) => void) {
-  listeners.add(fn);
-  fn(lenis);
-  return () => listeners.delete(fn);
+function onWindowScroll() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(flush);
 }
 
-/** Keep GSAP ScrollTrigger in step with Lenis (whichever Lenis instance is current). */
-export function syncScrollTrigger(update: () => void): () => void {
-  let unsub: (() => void) | undefined;
-  const off = onLenis((l) => {
-    unsub?.();
-    unsub = l ? l.on('scroll', update) : undefined;
-  });
+/** Call `fn(scrollY, delta)` at most once per frame while the page scrolls. Returns the unsubscribe. */
+export function onScroll(fn: ScrollFn): () => void {
+  if (subs.size === 0) {
+    lastY = window.scrollY;
+    window.addEventListener('scroll', onWindowScroll, { passive: true });
+  }
+  subs.add(fn);
   return () => {
-    off();
-    unsub?.();
+    subs.delete(fn);
+    if (subs.size === 0) window.removeEventListener('scroll', onWindowScroll);
   };
 }
 
@@ -33,7 +40,6 @@ let locks = 0;
 export function lockScroll(): () => void {
   locks += 1;
   if (locks === 1) {
-    lenis?.stop();
     const gap = window.innerWidth - document.documentElement.clientWidth;
     document.documentElement.style.setProperty('--scrollbar-gap', `${gap}px`);
     document.body.style.overflow = 'hidden';
@@ -45,21 +51,18 @@ export function lockScroll(): () => void {
     released = true;
     locks -= 1;
     if (locks === 0) {
-      lenis?.start();
       document.body.style.overflow = '';
       document.body.style.paddingRight = '';
     }
   };
 }
 
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
 export function scrollToTop(immediate = false) {
-  if (lenis) lenis.scrollTo(0, { immediate, duration: 1.1 });
-  else window.scrollTo({ top: 0, behavior: immediate ? 'auto' : 'smooth' });
+  window.scrollTo({ top: 0, behavior: immediate || reducedMotion() ? 'auto' : 'smooth' });
 }
 
 export function scrollToId(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.1 });
-  else el.scrollIntoView({ behavior: 'smooth' });
+  document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
 }
